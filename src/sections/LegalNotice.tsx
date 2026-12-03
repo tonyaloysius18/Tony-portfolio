@@ -53,7 +53,7 @@ export default function LegalNotice() {
         />
 
         <h1 className="mt-8 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Mentions légales</h1>
-        <p className="mt-4 text-sm text-[#D7E2EA]/46">Dernière mise à jour : septembre 2026</p>
+        <p className="mt-4 text-sm text-[#D7E2EA]/46">Dernière mise à jour : décembre 2026</p>
 
         <div className="mt-10">
           <Block title="Éditeur du site">
