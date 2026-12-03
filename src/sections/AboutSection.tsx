@@ -8,15 +8,24 @@ import RevealHeading from "../components/RevealHeading";
 import ScrollDrift from "../components/ScrollDrift";
 import TechConveyor from "../components/TechConveyor";
 import { ABOUT_TECHNOLOGIES } from "../data/techStack";
+import { useLanguage } from "../i18n/language";
 
-const ABOUT_TEXT =
-    "I build focused mobile products with Kotlin Multiplatform, sharing the right code while keeping every screen fast and native-feeling. From product structure and Compose UI to REST integrations, testing, and store delivery, I take ideas through the full release cycle.";
+// One CV per language. The French one keeps the original address, so links already shared still work.
+const CV_FILES = {
+  en: { href: "/resume-tony-aloysius-en.pdf", filename: "Tony-Aloysius-Resume-EN.pdf" },
+  fr: { href: "/resume-tony-aloysius.pdf", filename: "Tony-Aloysius-CV-FR.pdf" },
+};
+
+const ABOUT_TEXT = {
+  en: "I build focused mobile products with Kotlin Multiplatform, sharing the right code while keeping every screen fast and native-feeling. From product structure and Compose UI to REST integrations, testing, and store delivery, I take ideas through the full release cycle.",
+  fr: "Je crée des produits mobiles ciblés avec Kotlin Multiplatform, en partageant le bon code tout en gardant chaque écran rapide et au rendu natif. De la structure du produit et l’interface Compose aux intégrations REST, aux tests et à la publication sur les stores, j’accompagne les idées tout au long du cycle de mise en production.",
+};
 
 const PROOF_ITEMS = [
-  { value: "02", label: "Products built", icon: PackageCheck },
-  { value: "Android + iOS", label: "Platforms delivered", icon: AppWindow },
-  { value: "01", label: "Shared KMP codebase", icon: Layers3 },
-  { value: "End to end", label: "Product delivery", icon: Boxes },
+  { value: { en: "02", fr: "02" }, label: { en: "Products built", fr: "Produits créés" }, icon: PackageCheck },
+  { value: { en: "Android + iOS", fr: "Android + iOS" }, label: { en: "Platforms delivered", fr: "Plateformes livrées" }, icon: AppWindow },
+  { value: { en: "01", fr: "01" }, label: { en: "Shared KMP codebase", fr: "Base de code KMP partagée" }, icon: Layers3 },
+  { value: { en: "End to end", fr: "De A à Z" }, label: { en: "Product delivery", fr: "Livraison produit" }, icon: Boxes },
 ];
 
 const DECORATIONS = [
@@ -97,6 +106,7 @@ function DecorationRail({
 }
 
 export default function AboutSection() {
+  const { lang, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -120,7 +130,7 @@ export default function AboutSection() {
 
         <div className="relative z-10 mx-auto max-w-6xl">
           <RevealHeading
-              text="About me"
+              text={t("About me", "À propos")}
               className="hero-heading text-center font-black uppercase leading-none tracking-[0.04em] [word-spacing:0.3em]"
           />
 
@@ -128,12 +138,13 @@ export default function AboutSection() {
             <div className="max-w-xl">
               <FadeIn y={10} duration={0.55} once={false}>
                 <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-[#D7E2EA]/65">
-                  Freelance mobile app developer · YNOT Labs · Toulouse, France
+                  {t("Freelance mobile app developer", "Développeur mobile freelance")} · YNOT Labs · Toulouse, France
                 </p>
               </FadeIn>
 
               <AnimatedText
-                  text={ABOUT_TEXT}
+                  key={lang}
+                  text={ABOUT_TEXT[lang]}
                   className="space-y-3 text-left font-normal leading-[1.55] text-[#D7E2EA]"
                   style={{ fontSize: "clamp(1.1rem, 2vw, 1.45rem)" }}
               />
@@ -146,19 +157,26 @@ export default function AboutSection() {
                   once={false}
               >
                 <a
-                    href="/resume-tony-aloysius.pdf"
-                    download="Tony-Aloysius-Resume.pdf"
+                    href={CV_FILES[lang].href}
+                    download={CV_FILES[lang].filename}
                     className="inline-flex items-center gap-2 rounded-md bg-[#D7E2EA] px-5 py-3 text-xs font-semibold uppercase tracking-wide text-[#0C0C0C] transition-colors hover:bg-white sm:text-sm"
                 >
                   <Download size={16} strokeWidth={2.4} />
-                  Download CV
+                  {t("Download CV", "Télécharger le CV")}
                 </a>
               </FadeIn>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {PROOF_ITEMS.map((item, index) => (
-                  <ProofCell key={item.label} {...item} index={index} once={false} />
+                  <ProofCell
+                      key={item.label.en}
+                      value={item.value[lang]}
+                      label={item.label[lang]}
+                      icon={item.icon}
+                      index={index}
+                      once={false}
+                  />
               ))}
             </div>
           </div>
@@ -172,9 +190,9 @@ export default function AboutSection() {
         >
           <div className="mb-5 flex items-center justify-between gap-4">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#D7E2EA]/65">
-            Toolkit
+            {t("Toolkit", "Outils")}
           </span>
-            <span className="text-xs text-[#D7E2EA]/45">Built for thoughtful mobile products</span>
+            <span className="text-xs text-[#D7E2EA]/45">{t("Built for thoughtful mobile products", "Pensés pour des produits mobiles soignés")}</span>
           </div>
 
           <div className="w-full overflow-hidden">

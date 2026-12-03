@@ -12,19 +12,20 @@ import {
 import LiveProjectButton from "../components/LiveProjectButton";
 import StoreTestingIndicator from "../components/StoreTestingIndicator";
 import RevealHeading from "../components/RevealHeading";
+import { useLanguage, type Localized } from "../i18n/language";
 
 interface Screenshot {
     src: string;
-    label: string;
-    caption: string;
+    label: Localized;
+    caption: Localized;
 }
 
 interface Project {
     number: string;
-    category: string;
+    category: Localized;
     name: string;
     platform: string;
-    description: string;
+    description: Localized;
     technologies: string[];
     featureGraphic: string;
     screenshots: Screenshot[];
@@ -34,66 +35,70 @@ interface Project {
 const PROJECTS: Project[] = [
     {
         number: "01",
-        category: "Personal product",
+        category: { en: "Personal product", fr: "Produit personnel" },
         name: "Itinera",
         platform: "Android & iOS",
-        description:
-            "Cross-platform travel app for shared itineraries, ticket storage, and trip expenses.",
+        description: {
+            en: "Cross-platform travel app for shared itineraries, ticket storage, and trip expenses.",
+            fr: "Application de voyage multiplateforme\u00a0: itinéraires partagés, billets et dépenses.",
+        },
         technologies: ["Kotlin Multiplatform", "Compose", "SwiftUI", "Firebase"],
         featureGraphic: "/projects/itinera/feature_graphic.webp",
         screenshots: [
             {
                 src: "/projects/itinera/trip_home.webp",
-                label: "All your trips",
-                caption: "Upcoming and previous journeys in one shared home.",
+                label: { en: "All your trips", fr: "Tous vos voyages" },
+                caption: { en: "Upcoming and previous journeys in one shared home.", fr: "Voyages à venir et passés réunis au même endroit." },
             },
             {
                 src: "/projects/itinera/nera_chat.webp",
-                label: "Plan with Nera",
-                caption: "An AI trip planner that drafts a day-by-day itinerary from a single request.",
+                label: { en: "Plan with Nera", fr: "Planifier avec Nera" },
+                caption: { en: "An AI trip planner that drafts a day-by-day itinerary from a single request.", fr: "L’IA prépare votre itinéraire jour par jour." },
             },
             {
                 src: "/projects/itinera/calender.webp",
-                label: "See the whole journey",
-                caption: "Every leg of the trip organised day by day in one calendar.",
+                label: { en: "See the whole journey", fr: "Voir tout le voyage" },
+                caption: { en: "Every leg of the trip organised day by day in one calendar.", fr: "Chaque étape du voyage organisée jour par jour dans un calendrier." },
             },
             {
                 src: "/projects/itinera/expense.webp",
-                label: "Split costs",
-                caption: "Group expenses with a clear balance for every traveller.",
+                label: { en: "Split costs", fr: "Partager les frais" },
+                caption: { en: "Group expenses with a clear balance for every traveller.", fr: "Des dépenses de groupe avec un solde clair pour chaque voyageur." },
             },
         ],
     },
     {
         number: "02",
-        category: "Personal product",
+        category: { en: "Personal product", fr: "Produit personnel" },
         name: "Cathopedia",
         platform: "Android & iOS",
-        description:
-            "Catholic reference content is spread across disconnected books, websites, and single-purpose applications.",
+        description: {
+            en: "Catholic reference content is spread across disconnected books, websites, and single-purpose applications.",
+            fr: "Les contenus de référence catholiques sont dispersés entre livres, sites web et applications isolées.",
+        },
         technologies: ["Kotlin Multiplatform", "Compose", "Ktor", "Firebase"],
         featureGraphic: "/projects/cathopedia/feature_graphic.webp",
         comingSoon: true,
         screenshots: [
             {
                 src: "/projects/cathopedia/dashboard.webp",
-                label: "The Church, in your pocket",
-                caption: "A focused starting point for the complete content library.",
+                label: { en: "The Church, in your pocket", fr: "L’Église dans votre poche" },
+                caption: { en: "A focused starting point for the complete content library.", fr: "Un point d’entrée clair vers toute la bibliothèque de contenus." },
             },
             {
                 src: "/projects/cathopedia/saints_popes.webp",
-                label: "Saints & popes",
-                caption: "Connected biographies, feast days, and historical context.",
+                label: { en: "Saints & popes", fr: "Saints et papes" },
+                caption: { en: "Connected biographies, feast days, and historical context.", fr: "Biographies reliées, fêtes et contexte historique." },
             },
             {
                 src: "/projects/cathopedia/eucharistic_miracles.webp",
-                label: "Eucharistic miracles",
-                caption: "Searchable records organised by place and period.",
+                label: { en: "Eucharistic miracles", fr: "Miracles eucharistiques" },
+                caption: { en: "Searchable records organised by place and period.", fr: "Des fiches consultables, classées par lieu et par époque." },
             },
             {
                 src: "/projects/cathopedia/sacred_places.webp",
-                label: "Sacred places",
-                caption: "Churches and pilgrimage destinations gathered by location.",
+                label: { en: "Sacred places", fr: "Lieux sacrés" },
+                caption: { en: "Churches and pilgrimage destinations gathered by location.", fr: "Églises et lieux de pèlerinage regroupés par localisation." },
             },
         ],
     },
@@ -102,6 +107,7 @@ const PROJECTS: Project[] = [
 const CARD_EASE = [0.16, 1, 0.3, 1] as const;
 
 function ProjectsHeading({ id }: { id: string }) {
+    const { t } = useLanguage();
     const headingRef = useRef<HTMLDivElement>(null);
     const headingInView = useInView(headingRef, {
         amount: 0.15,
@@ -113,7 +119,7 @@ function ProjectsHeading({ id }: { id: string }) {
         <div ref={headingRef} id={id}>
             {headingInView ? (
                 <RevealHeading
-                    text="Projects"
+                    text={t("Projects", "Projets")}
                     className="hero-heading text-center font-black uppercase leading-none tracking-[0.04em]"
                 />
             ) : (
@@ -121,7 +127,7 @@ function ProjectsHeading({ id }: { id: string }) {
                     aria-hidden="true"
                     className="hero-heading invisible text-center font-black uppercase leading-none tracking-[0.04em]"
                 >
-                    Projects
+                    {t("Projects", "Projets")}
                 </div>
             )}
         </div>
@@ -257,6 +263,8 @@ function ProjectSummary({
     mobile?: boolean;
     showEyebrow?: boolean;
 }) {
+    const { lang, t } = useLanguage();
+
     return (
         <div
             className={`flex h-full min-w-0 flex-col ${
@@ -266,7 +274,7 @@ function ProjectSummary({
         >
             {showEyebrow && (
                 <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#D7E2EA]/55 md:text-xs xl:text-[13px]">
-                    {project.category} · {project.platform}
+                    {project.category[lang]} · {project.platform}
                 </p>
             )}
 
@@ -291,7 +299,7 @@ function ProjectSummary({
                     <div className="flex w-full items-end">
                         {project.comingSoon ? (
                             <span className="inline-flex h-[34px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D7E2EA]/28 px-3 text-[8px] font-semibold uppercase tracking-[0.11em] text-[#D7E2EA]/65 md:h-10 md:px-3.5 md:text-[9px] xl:text-[10px]">
-                Cooking now • Serving late 2026
+                {t("Cooking now • Serving late 2026", "En préparation • Fin 2026")}
               </span>
                         ) : (
                             <div className="inline-flex h-[34px] w-full shrink-0 items-center md:h-10 [&>*]:!inline-flex [&>*]:!h-[34px] md:[&>*]:!h-10 [&>*]:!w-full [&>*]:!items-center [&>*]:!justify-center [&>*]:!whitespace-nowrap [&>*]:!rounded-full [&>*]:!border-[#D7E2EA]/28 [&>*]:!bg-transparent [&>*]:!px-3 md:[&>*]:!px-3.5 [&>*]:!py-0 [&>*]:!text-[9px] [&>*]:!tracking-[0.12em] md:[&>*]:!text-[10px] xl:[&>*]:!text-[11px]">
@@ -302,7 +310,7 @@ function ProjectSummary({
                 </div>
             </div>
 
-            <AutoFitDescription text={project.description} mobile={mobile} />
+            <AutoFitDescription text={project.description[lang]} mobile={mobile} />
 
             {!project.comingSoon && (
                 <div className={mobile ? "flex" : "flex min-h-7 items-center"}>
@@ -344,6 +352,7 @@ function AnimatedScreenshot({
     isDimmed: boolean;
     onActivate: () => void;
 }) {
+    const { lang } = useLanguage();
     const entryStart = (projectIndex === 0 ? 0.12 : 0.57) + index * 0.012;
     const settleAt = entryStart + 0.09;
     const entryOffset = 64 + index * 24;
@@ -401,7 +410,7 @@ function AnimatedScreenshot({
             >
                 <img
                     src={screenshot.src}
-                    alt={screenshot.label}
+                    alt={screenshot.label[lang]}
                     className="h-full w-full object-cover object-top"
                 />
             </motion.figure>
@@ -418,6 +427,7 @@ function RaisedScreenshotPreview({
     index: number;
     reduceMotion: boolean;
 }) {
+    const { lang } = useLanguage();
     const horizontalCenter = `${12.5 + index * 25}%`;
     const [aspectRatio, setAspectRatio] = useState(9 / 16);
 
@@ -478,10 +488,10 @@ function RaisedScreenshotPreview({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-transparent to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 px-4 pb-4 lg:px-5 lg:pb-5">
           <span className="block text-sm font-semibold text-white lg:text-base">
-            {screenshot.label}
+            {screenshot.label[lang]}
           </span>
                     <span className="mt-1 block max-w-sm text-[11px] leading-relaxed text-white/68 lg:text-xs">
-            {screenshot.caption}
+            {screenshot.caption[lang]}
           </span>
                 </figcaption>
             </motion.figure>
@@ -500,6 +510,7 @@ function DesktopProjectCard({
     progress: MotionValue<number>;
     reduceMotion: boolean;
 }) {
+    const { lang, t } = useLanguage();
     const [activeScreenshot, setActiveScreenshot] = useState<number | null>(null);
     const cardY = useTransform(
         progress,
@@ -572,7 +583,7 @@ function DesktopProjectCard({
             <div className="grid h-full grid-rows-[auto_minmax(0,1fr)] gap-5 lg:gap-6">
                 <div className="grid min-h-0 grid-cols-8 grid-rows-[auto_auto] gap-x-4 gap-y-3 lg:gap-x-5">
                     <p className="col-span-3 text-xs font-medium uppercase tracking-[0.18em] text-[#D7E2EA]/55 xl:text-[13px]">
-                        {project.category} · {project.platform}
+                        {project.category[lang]} · {project.platform}
                     </p>
 
                     <div className="col-span-3 row-start-2 min-h-0">
@@ -586,7 +597,7 @@ function DesktopProjectCard({
                     >
                         <img
                             src={project.featureGraphic}
-                            alt={`${project.name} feature banner`}
+                            alt={`${project.name} ${t("feature banner", "bannière")}`}
                             className="block h-auto max-h-full w-full rounded-[22px] border border-[#D7E2EA]/14 bg-[#0B1010] object-contain lg:rounded-[28px]"
                         />
                     </motion.div>
@@ -632,6 +643,8 @@ function DesktopProjectCard({
 }
 
 function MobileProjectCard({ project }: { project: Project }) {
+    const { lang, t } = useLanguage();
+
     return (
         <motion.article
             initial={{ opacity: 0, y: 42 }}
@@ -645,7 +658,7 @@ function MobileProjectCard({ project }: { project: Project }) {
             <div className="mt-5 flex items-center justify-center">
                 <img
                     src={project.featureGraphic}
-                    alt={`${project.name} feature banner`}
+                    alt={`${project.name} ${t("feature banner", "bannière")}`}
                     className="block h-auto max-w-full rounded-[22px] border border-[#D7E2EA]/14 bg-[#0B1010] object-contain"
                 />
             </div>
@@ -659,14 +672,14 @@ function MobileProjectCard({ project }: { project: Project }) {
                     >
                         <img
                             src={screenshot.src}
-                            alt={screenshot.label}
+                            alt={screenshot.label[lang]}
                             className="h-full w-full object-cover object-top"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-transparent to-transparent" />
                         <figcaption className="absolute inset-x-0 bottom-0 p-3">
-                            <span className="block text-sm font-semibold text-white">{screenshot.label}</span>
+                            <span className="block text-sm font-semibold text-white">{screenshot.label[lang]}</span>
                             <span className="mt-1 block text-[10px] leading-relaxed text-white/60">
-                {screenshot.caption}
+                {screenshot.caption[lang]}
               </span>
                         </figcaption>
                     </motion.figure>

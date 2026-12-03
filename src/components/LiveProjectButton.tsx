@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "../i18n/language";
 
 interface LiveProjectButtonProps {
   variant?: "light" | "dark";
 }
 
 export default function LiveProjectButton({ variant = "light" }: LiveProjectButtonProps) {
+  const { t } = useLanguage();
   const reduceMotion = Boolean(useReducedMotion());
   const colors =
     variant === "dark"
@@ -15,7 +17,7 @@ export default function LiveProjectButton({ variant = "light" }: LiveProjectButt
   return (
     <motion.a
       href="/itinera-case-study"
-      aria-label="View the Itinera project case study"
+      aria-label={t("View the Itinera project case study", "Voir l’étude de cas du projet Itinera")}
       onPointerEnter={() => void import("../sections/ItineraCaseStudy")}
       onFocus={() => void import("../sections/ItineraCaseStudy")}
       onTouchStart={() => void import("../sections/ItineraCaseStudy")}
@@ -61,7 +63,7 @@ export default function LiveProjectButton({ variant = "light" }: LiveProjectButt
           )}
           <span className="relative inline-flex h-2 w-2 rounded-full bg-[#B600A8]" />
         </span>
-        View Case Study
+        {t("View Case Study", "Étude de cas")}
         <motion.span
           aria-hidden="true"
           animate={reduceMotion ? undefined : { x: [0, 3, 0] }}

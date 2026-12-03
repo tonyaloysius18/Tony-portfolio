@@ -15,6 +15,7 @@ import {
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import RevealHeading from "../components/RevealHeading";
 import VisitorCounter from "../components/VisitorCounter";
+import { useLanguage } from "../i18n/language";
 
 const EMAIL = "ynotlabs.dev@gmail.com";
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -64,14 +65,38 @@ const SOCIAL_LINKS = [
 ];
 
 const BUSINESS_DETAILS = [
-  { label: "Legal name", value: "Tony Ajay Aloysius Suresh" },
-  { label: "Legal form", value: "Entrepreneur individuel" },
-  { label: "Trading name", value: "YNOT Labs" },
-  { label: "SIREN", value: "108 766 288" },
-  { label: "SIRET", value: "108 766 288 00014" },
-  { label: "APE code", value: "62.01Z - Computer programming" },
-  { label: "Registered (RNE)", value: "14 August 2026" },
-  { label: "Address", value: "5 Rue Arnaud Baric, 31300 Toulouse, France" },
+  {
+    label: { en: "Legal name", fr: "Nom légal" },
+    value: { en: "Tony Ajay Aloysius Suresh", fr: "Tony Ajay Aloysius Suresh" },
+  },
+  {
+    label: { en: "Legal form", fr: "Forme juridique" },
+    value: { en: "Entrepreneur individuel", fr: "Entrepreneur individuel" },
+  },
+  {
+    label: { en: "Trading name", fr: "Nom commercial" },
+    value: { en: "YNOT Labs", fr: "YNOT Labs" },
+  },
+  {
+    label: { en: "SIREN", fr: "SIREN" },
+    value: { en: "108 766 288", fr: "108 766 288" },
+  },
+  {
+    label: { en: "SIRET", fr: "SIRET" },
+    value: { en: "108 766 288 00014", fr: "108 766 288 00014" },
+  },
+  {
+    label: { en: "APE code", fr: "Code APE" },
+    value: { en: "62.01Z - Computer programming", fr: "62.01Z - Programmation informatique" },
+  },
+  {
+    label: { en: "Registered (RNE)", fr: "Immatriculation (RNE)" },
+    value: { en: "14 August 2026", fr: "14 août 2026" },
+  },
+  {
+    label: { en: "Address", fr: "Adresse" },
+    value: { en: "5 Rue Arnaud Baric, 31300 Toulouse, France", fr: "5 Rue Arnaud Baric, 31300 Toulouse, France" },
+  },
 ];
 
 const FIELD_CLASS =
@@ -103,6 +128,7 @@ function SocialLink({
 }
 
 export default function ContactSection() {
+  const { lang, t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const headingVisible = useInView(sectionRef, {
     amount: 0.22,
@@ -111,12 +137,10 @@ export default function ContactSection() {
   });
   const reduceMotion = Boolean(useReducedMotion());
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
 
   const resetSubmitState = () => {
     if (submitState !== "sending" && submitState !== "idle") {
       setSubmitState("idle");
-      setErrorMessage("");
     }
   };
 
@@ -127,7 +151,6 @@ export default function ContactSection() {
     const payload = Object.fromEntries(formData.entries());
 
     setSubmitState("sending");
-    setErrorMessage("");
 
     try {
       const response = await fetch("/api/contact", {
@@ -147,7 +170,6 @@ export default function ContactSection() {
       setSubmitState("success");
     } catch {
       setSubmitState("error");
-      setErrorMessage("Something went wrong. Please try again or email me directly.");
     }
   };
 
@@ -193,15 +215,15 @@ export default function ContactSection() {
                 {headingVisible ? (
                     <>
                       <RevealHeading
-                          text="Let's build"
+                          text={t("Let's build", "Créons")}
                           className="hero-heading whitespace-nowrap text-left !text-[clamp(2.65rem,12.5cqw,6.5rem)] font-black uppercase leading-none tracking-[0.03em]"
                       />
                       <RevealHeading
-                          text="Something"
+                          text={t("Something", "Un produit")}
                           className="hero-heading whitespace-nowrap text-left !text-[clamp(2.65rem,12.5cqw,6.5rem)] font-black uppercase leading-none tracking-[0.03em]"
                       />
                       <RevealHeading
-                          text="Useful."
+                          text={t("Useful.", "Utile.")}
                           className="hero-heading whitespace-nowrap text-left !text-[clamp(2.65rem,12.5cqw,6.5rem)] font-black uppercase leading-none tracking-[0.03em]"
                       />
                     </>
@@ -210,9 +232,9 @@ export default function ContactSection() {
                         aria-hidden="true"
                         className="hero-heading invisible whitespace-nowrap text-left !text-[clamp(2.65rem,12.5cqw,6.5rem)] font-black uppercase leading-none tracking-[0.03em]"
                     >
-                      <span className="block">Let&apos;s build</span>
-                      <span className="block">Something</span>
-                      <span className="block">Useful.</span>
+                      <span className="block">{t("Let's build", "Créons")}</span>
+                      <span className="block">{t("Something", "Un produit")}</span>
+                      <span className="block">{t("Useful.", "Utile.")}</span>
                     </div>
                 )}
               </div>
@@ -223,8 +245,10 @@ export default function ContactSection() {
                   transition={{ duration: reduceMotion ? 0 : 0.75, delay: 0.3, ease: EASE }}
                   className="mt-8 max-w-xl text-base leading-relaxed text-[#D7E2EA]/66 sm:mt-10 sm:text-lg lg:text-xl"
               >
-                Have an app to build, or one that needs thoughtful improvement? I&apos;m currently
-                taking on selected mobile product projects.
+                {t(
+                    "Have an app to build, or one that needs thoughtful improvement? I'm currently taking on selected mobile product projects.",
+                    "Une application à créer, ou à améliorer avec soin\u00a0? J’accepte actuellement une sélection de projets mobiles.",
+                )}
               </motion.p>
             </div>
 
@@ -239,36 +263,36 @@ export default function ContactSection() {
               <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
 
               <label className="block">
-                <span className="sr-only">Your name</span>
+                <span className="sr-only">{t("Your name", "Votre nom")}</span>
                 <input
                     required
                     name="name"
                     type="text"
                     autoComplete="name"
-                    placeholder="YOUR NAME"
+                    placeholder={t("YOUR NAME", "VOTRE NOM")}
                     className={FIELD_CLASS}
                 />
               </label>
 
               <label className="block">
-                <span className="sr-only">Email address</span>
+                <span className="sr-only">{t("Email address", "Adresse e-mail")}</span>
                 <input
                     required
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="EMAIL"
+                    placeholder={t("EMAIL", "E-MAIL")}
                     className={FIELD_CLASS}
                 />
               </label>
 
               <label className="block">
-                <span className="sr-only">Tell me about the project</span>
+                <span className="sr-only">{t("Tell me about the project", "Parlez-moi du projet")}</span>
                 <textarea
                     required
                     name="message"
                     rows={6}
-                    placeholder="TELL ME ABOUT THE PROJECT"
+                    placeholder={t("TELL ME ABOUT THE PROJECT", "PARLEZ-MOI DU PROJET")}
                     className={`${FIELD_CLASS} min-h-40 resize-y sm:min-h-44`}
                 />
               </label>
@@ -302,10 +326,10 @@ export default function ContactSection() {
                     )}
                     {submitState === "success" && <Check className="h-4 w-4" />}
                     {submitState === "error" && <AlertCircle className="h-4 w-4" />}
-                    {submitState === "idle" && "Start a conversation"}
-                    {submitState === "sending" && "Sending..."}
-                    {submitState === "success" && "Message sent"}
-                    {submitState === "error" && "Try again"}
+                    {submitState === "idle" && t("Start a conversation", "Démarrer la discussion")}
+                    {submitState === "sending" && t("Sending...", "Envoi...")}
+                    {submitState === "success" && t("Message sent", "Message envoyé")}
+                    {submitState === "error" && t("Try again", "Réessayer")}
                   </motion.span>
                 </AnimatePresence>
 
@@ -320,16 +344,20 @@ export default function ContactSection() {
 
               <div className="flex min-h-6 items-start justify-between gap-4 px-1 pt-1 text-xs">
                 <p aria-live="polite" className="text-[#D7E2EA]/52">
-                  {submitState === "sending" && "Sending your message..."}
-                  {submitState === "success" && "Thanks! I’ll get back to you shortly."}
-                  {submitState === "error" && errorMessage}
+                  {submitState === "sending" && t("Sending your message...", "Envoi de votre message...")}
+                  {submitState === "success" && t("Thanks! I’ll get back to you shortly.", "Merci\u00a0! Je vous réponds très vite.")}
+                  {submitState === "error" &&
+                      t(
+                          "Something went wrong. Please try again or email me directly.",
+                          "Une erreur est survenue. Réessayez ou écrivez-moi directement.",
+                      )}
                 </p>
                 {submitState === "error" && (
                     <a
                         href={`mailto:${EMAIL}`}
                         className="shrink-0 border-b border-[#D7E2EA]/35 text-[#D7E2EA]/72"
                     >
-                      Email directly
+                      {t("Email directly", "M’écrire directement")}
                     </a>
                 )}
               </div>
@@ -337,7 +365,7 @@ export default function ContactSection() {
           </div>
 
           <div className="mt-16 flex flex-col gap-8 border-b border-[#D7E2EA]/14 pb-10 sm:mt-20 lg:mt-24 lg:flex-row lg:items-center lg:justify-between">
-            <nav aria-label="Social links" className="grid min-h-14 w-full grid-cols-3 items-stretch sm:flex sm:min-h-0 sm:w-auto sm:items-center sm:gap-x-8">
+            <nav aria-label={t("Social links", "Réseaux sociaux")} className="grid min-h-14 w-full grid-cols-3 items-stretch sm:flex sm:min-h-0 sm:w-auto sm:items-center sm:gap-x-8">
               {SOCIAL_LINKS.map((link, index) => (
                   <div
                       key={link.label}
@@ -354,12 +382,12 @@ export default function ContactSection() {
 
             <p className="inline-flex items-center gap-2.5 whitespace-nowrap text-xs text-[#D7E2EA]/52">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_14px_rgba(34,197,94,0.3)]" />
-              Replies within 1–2 business days
+              {t("Replies within 1–2 business days", "Réponse sous 1 à 2 jours ouvrés")}
             </p>
           </div>
 
           <motion.section
-              aria-label="Business details"
+              aria-label={t("Business details", "Informations légales")}
               className="relative mt-10 overflow-hidden rounded-[24px] border border-[#D7E2EA]/14 bg-[#D7E2EA]/[0.025] p-6 sm:p-8 lg:p-10"
               initial={reduceMotion ? false : { opacity: 0, y: 32 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -375,7 +403,7 @@ export default function ContactSection() {
               <div className="flex flex-col gap-5 md:border-r md:border-[#D7E2EA]/12 md:pr-12">
                 <img
                     src="/ynot-labs-logo-light.webp"
-                    alt="YNOT Labs logo"
+                    alt={t("YNOT Labs logo", "Logo YNOT Labs")}
                     width={1962}
                     height={339}
                     loading="lazy"
@@ -383,7 +411,7 @@ export default function ContactSection() {
                 />
                 <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#D7E2EA]/16 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#D7E2EA]/62">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#B600A8]" />
-                  Registered business · France
+                  {t("Registered business · France", "Entreprise immatriculée · France")}
                 </p>
               </div>
 
@@ -392,13 +420,16 @@ export default function ContactSection() {
                   YNOT Labs
                 </p>
                 <p className="mt-1 text-xs text-[#D7E2EA]/52">
-                  Freelance mobile app development, trading name of Tony Ajay Aloysius Suresh
+                  {t(
+                      "Freelance mobile app development, trading name of Tony Ajay Aloysius Suresh",
+                      "Développement d’applications mobiles en freelance, nom commercial de Tony Ajay Aloysius Suresh",
+                  )}
                 </p>
                 <dl className="mt-6 grid gap-x-10 gap-y-5 text-xs sm:grid-cols-2 xl:grid-cols-3">
                   {BUSINESS_DETAILS.map(({ label, value }) => (
-                      <div key={label}>
-                        <dt className="uppercase tracking-[0.14em] text-[#D7E2EA]/42">{label}</dt>
-                        <dd className="mt-1 text-[#D7E2EA]/82">{value}</dd>
+                      <div key={label.en}>
+                        <dt className="uppercase tracking-[0.14em] text-[#D7E2EA]/42">{label[lang]}</dt>
+                        <dd className="mt-1 text-[#D7E2EA]/82">{value[lang]}</dd>
                       </div>
                   ))}
                 </dl>
@@ -414,7 +445,7 @@ export default function ContactSection() {
                   onClick={handleBackToTop}
                   className="group inline-flex min-h-10 w-fit items-center gap-2 transition-colors hover:text-[#D7E2EA]/80"
               >
-                Back to top
+                {t("Back to top", "Haut de page")}
                 <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1" />
               </button>
               <a

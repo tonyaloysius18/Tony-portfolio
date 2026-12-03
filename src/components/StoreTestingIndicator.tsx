@@ -1,4 +1,7 @@
+import { useLanguage } from "../i18n/language";
+
 export default function StoreTestingIndicator({ compact = false }: { compact?: boolean }) {
+  const { t } = useLanguage();
   const iconSize = compact ? "h-3 w-3" : "h-3.5 w-3.5";
   const playStoreUrl = "https://play.google.com/store/apps/details?id=com.itinera.app";
   const appStoreUrl = "https://apps.apple.com/fr/app/itinera-travel-companion/id6807706225";
@@ -7,7 +10,7 @@ export default function StoreTestingIndicator({ compact = false }: { compact?: b
 
   return (
     <div
-      aria-label="Itinera is available for the App Store and Google Play"
+      aria-label={t("Itinera is available for the App Store and Google Play", "Itinera est disponible sur l’App Store et Google Play")}
       className={`inline-flex max-w-full flex-nowrap items-center gap-x-1.5 whitespace-nowrap rounded-full border border-[#B600A8]/35 bg-[#B600A8]/8 text-[#D7E2EA]/72 min-[380px]:gap-x-2 ${
         compact
           ? "px-2.5 py-1.5 text-[8px] uppercase tracking-[0.1em] md:text-[9px]"
@@ -18,13 +21,13 @@ export default function StoreTestingIndicator({ compact = false }: { compact?: b
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B600A8] opacity-45" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-[#B600A8]" />
       </span>
-      <span className="font-semibold text-[#D7E2EA]">Available</span>
+      <span className="font-semibold text-[#D7E2EA]">{t("Available", "Disponible")}</span>
       <span aria-hidden="true" className="text-[#D7E2EA]/28">•</span>
       <a
         href={appStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Download Itinera on the App Store (opens in a new tab)"
+        aria-label={t("Download Itinera on the App Store (opens in a new tab)", "Télécharger Itinera sur l’App Store (nouvel onglet)")}
         className={linkClass}
       >
         <svg
@@ -43,7 +46,7 @@ export default function StoreTestingIndicator({ compact = false }: { compact?: b
         href={playStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Download Itinera on Google Play (opens in a new tab)"
+        aria-label={t("Download Itinera on Google Play (opens in a new tab)", "Télécharger Itinera sur Google Play (nouvel onglet)")}
         className={linkClass}
       >
         <svg

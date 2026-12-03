@@ -17,51 +17,96 @@ import {
 import { useRef } from "react";
 import CrossPlatformDiagram from "../components/CrossPlatformDiagram";
 import RevealHeading from "../components/RevealHeading";
+import { useLanguage, type Localized } from "../i18n/language";
 
 interface ProductStage {
     number: string;
-    phase: string;
-    title: string;
-    description: string;
-    deliverable: string;
+    phase: Localized;
+    title: Localized;
+    description: Localized;
+    deliverable: Localized;
     icon: LucideIcon;
 }
 
 const PRODUCT_STAGES: ProductStage[] = [
     {
         number: "01",
-        phase: "Discover",
-        title: "Shape the product",
-        description:
-            "Define the right problem, the essential user flow, and the smallest release worth building.",
-        deliverable: "Roadmap + product prototype",
+        phase: {
+            en: "Discover",
+            fr: "Découvrir",
+        },
+        title: {
+            en: "Shape the product",
+            fr: "Cadrer le produit",
+        },
+        description: {
+            en: "Define the right problem, the essential user flow, and the smallest release worth building.",
+            fr: "Définir le bon problème, le parcours essentiel et la plus petite version qui vaut la peine d’être développée.",
+        },
+        deliverable: {
+            en: "Roadmap + product prototype",
+            fr: "Feuille de route + prototype",
+        },
         icon: Compass,
     },
     {
         number: "02",
-        phase: "Design",
-        title: "Make it feel right",
-        description:
-            "Turn the product direction into accessible, native-feeling screens and a practical design system.",
-        deliverable: "Testable interface",
+        phase: {
+            en: "Design",
+            fr: "Concevoir",
+        },
+        title: {
+            en: "Make it feel right",
+            fr: "Soigner l’expérience",
+        },
+        description: {
+            en: "Turn the product direction into accessible, native-feeling screens and a practical design system.",
+            fr: "Traduire la vision produit en écrans accessibles, au rendu natif, et en un design system pratique.",
+        },
+        deliverable: {
+            en: "Testable interface",
+            fr: "Interface testable",
+        },
         icon: PenTool,
     },
     {
         number: "03",
-        phase: "Build",
-        title: "Engineer once, natively",
-        description:
-            "Build the shared architecture, APIs, persistence, and platform integrations for Android and iOS.",
-        deliverable: "Production-ready apps",
+        phase: {
+            en: "Build",
+            fr: "Développer",
+        },
+        title: {
+            en: "Engineer once, natively",
+            fr: "Coder une fois, en natif",
+        },
+        description: {
+            en: "Build the shared architecture, APIs, persistence, and platform integrations for Android and iOS.",
+            fr: "Construire l’architecture partagée, les API, la persistance et les intégrations propres à Android et iOS.",
+        },
+        deliverable: {
+            en: "Production-ready apps",
+            fr: "Apps prêtes pour la production",
+        },
         icon: Code2,
     },
     {
         number: "04",
-        phase: "Launch",
-        title: "Ship and improve",
-        description:
-            "Handle store delivery, production monitoring, updates, and the next round of focused improvements.",
-        deliverable: "Live product + release path",
+        phase: {
+            en: "Launch",
+            fr: "Lancer",
+        },
+        title: {
+            en: "Ship and improve",
+            fr: "Publier et améliorer",
+        },
+        description: {
+            en: "Handle store delivery, production monitoring, updates, and the next round of focused improvements.",
+            fr: "Gérer la publication sur les stores, le suivi en production, les mises à jour et les prochaines améliorations.",
+        },
+        deliverable: {
+            en: "Live product + release path",
+            fr: "Produit en ligne + suivi des versions",
+        },
         icon: Rocket,
     },
 ];
@@ -77,6 +122,8 @@ function ProductStageCard({
     index: number;
     reduceMotion: boolean;
 }) {
+    const { lang } = useLanguage();
+
     return (
         <motion.li
             className="group relative flex min-h-[290px] flex-col border-t border-[#D7E2EA]/16 px-1 pb-4 pt-7 sm:min-h-[310px] sm:px-5 lg:border-l lg:border-t-0 lg:px-6 lg:pb-6 lg:pt-8 first:lg:border-l-0"
@@ -87,7 +134,7 @@ function ProductStageCard({
         >
             <div className="flex items-center justify-between">
                 <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#D7E2EA]/42">
-                    {stage.number} · {stage.phase}
+                    {stage.number} · {stage.phase[lang]}
                 </span>
                 <span className="h-px w-8 bg-[#D7E2EA]/16 transition-colors duration-300 group-hover:bg-[#B600A8]/70" />
             </div>
@@ -97,21 +144,22 @@ function ProductStageCard({
             </div>
 
             <h3 className="mt-7 text-xl font-semibold tracking-[-0.025em] text-[#D7E2EA] sm:text-2xl">
-                {stage.title}
+                {stage.title[lang]}
             </h3>
             <p className="mt-3 text-base font-light leading-relaxed text-[#D7E2EA]/62">
-                {stage.description}
+                {stage.description[lang]}
             </p>
 
             <p className="mt-auto pt-8 text-sm text-[#D7E2EA]/82">
                 <span className="mr-2 text-[#B600A8]" aria-hidden="true">●</span>
-                {stage.deliverable}
+                {stage.deliverable[lang]}
             </p>
         </motion.li>
     );
 }
 
 export default function ServicesSection() {
+    const { t } = useLanguage();
     const sectionRef = useRef<HTMLElement>(null);
     const headingRef = useRef<HTMLDivElement>(null);
     const headingInView = useInView(headingRef, {
@@ -170,13 +218,16 @@ export default function ServicesSection() {
                     transition={{ duration: 0.7, ease: EASE }}
                 >
                     <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#B600A8] sm:text-sm">
-                        From idea to App Store
+                        {t("From idea to App Store", "De l’idée à l’App Store")}
                     </p>
                     <h2 className="mt-5 text-balance text-[clamp(2.35rem,6vw,5.75rem)] font-semibold leading-[0.96] tracking-[-0.055em] text-[#D7E2EA]">
-                        One partner across the whole product journey.
+                        {t("One partner across the whole product journey.", "Un seul partenaire pour tout le parcours produit.")}
                     </h2>
                     <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-[#D7E2EA]/62 sm:text-lg">
-                        Strategy, design, engineering, and release stay in one continuous loop, so the product that ships keeps the clarity of the original idea.
+                        {t(
+                            "Strategy, design, engineering, and release stay in one continuous loop, so the product that ships keeps the clarity of the original idea.",
+                            "Stratégie, design, développement et mise en ligne forment une boucle continue\u00a0: le produit livré garde la clarté de l’idée d’origine.",
+                        )}
                     </p>
                 </motion.header>
 
@@ -194,7 +245,7 @@ export default function ServicesSection() {
                     <ol className="grid lg:grid-cols-4">
                         {PRODUCT_STAGES.map((stage, index) => (
                             <ProductStageCard
-                                key={stage.phase}
+                                key={stage.number}
                                 stage={stage}
                                 index={index}
                                 reduceMotion={reduceMotion}
@@ -218,27 +269,30 @@ export default function ServicesSection() {
                     <div className="grid lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
                         <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-12">
                             <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#B600A8] sm:text-sm">
-                                Specialist advantage
+                                {t("Specialist advantage", "L’atout du spécialiste")}
                             </p>
                             <h3 className="mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.035em] text-[#D7E2EA] sm:text-4xl">
-                                Kotlin Multiplatform, without compromise.
+                                {t("Kotlin Multiplatform, without compromise.", "Kotlin Multiplatform, sans compromis.")}
                             </h3>
                             <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-[#D7E2EA]/65 sm:text-lg">
-                                Share domain logic, networking, persistence, and tests while preserving the native integrations and behavior that make each platform feel right.
+                                {t(
+                                    "Share domain logic, networking, persistence, and tests while preserving the native integrations and behavior that make each platform feel right.",
+                                    "Partager la logique métier, le réseau, la persistance et les tests, tout en préservant les intégrations natives et le comportement propre à chaque plateforme.",
+                                )}
                             </p>
 
                             <ul className="mt-7 space-y-3 text-sm text-[#D7E2EA]/78 sm:text-base">
                                 <li className="flex items-center gap-3">
                                     <span className="h-1.5 w-1.5 rounded-full bg-[#B600A8]" />
-                                    One reliable shared core
+                                    {t("One reliable shared core", "Un socle partagé fiable")}
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <span className="h-1.5 w-1.5 rounded-full bg-[#7621B0]" />
-                                    Native platform integrations
+                                    {t("Native platform integrations", "Des intégrations natives à chaque plateforme")}
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <span className="h-1.5 w-1.5 rounded-full bg-[#657FC0]" />
-                                    Less duplication, easier evolution
+                                    {t("Less duplication, easier evolution", "Moins de doublons, des évolutions plus simples")}
                                 </li>
                             </ul>
                         </div>
@@ -265,13 +319,16 @@ export default function ServicesSection() {
                     transition={{ duration: 0.65, ease: EASE }}
                 >
                     <p className="max-w-lg text-lg font-light leading-relaxed text-[#D7E2EA]/72 sm:text-xl">
-                        Not sure where your product fits in the journey? Start with where you are today.
+                        {t(
+                            "Not sure where your product fits in the journey? Start with where you are today.",
+                            "Vous ne savez pas où en est votre produit\u00a0? Partons de votre situation actuelle.",
+                        )}
                     </p>
                     <a
                         href="#contact"
                         className="group inline-flex min-h-11 items-center gap-3 border-b border-[#B600A8] pb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#D7E2EA] transition-colors duration-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B600A8]/75 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0C0C0C]"
                     >
-                        Tell me about your product
+                        {t("Tell me about your product", "Parlez-moi de votre produit")}
                         <ArrowUpRight
                             size={18}
                             aria-hidden="true"

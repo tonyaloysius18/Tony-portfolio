@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "../i18n/language";
 
 const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
@@ -178,6 +179,7 @@ function BranchPath({
 export default function CrossPlatformDiagram() {
   const reduceMotion = Boolean(useReducedMotion());
   const version = 8;
+  const { t } = useLanguage();
 
   return (
       <svg
@@ -187,9 +189,12 @@ export default function CrossPlatformDiagram() {
           className="h-auto w-full text-[#D7E2EA]"
           key={version}
       >
-        <title id="kmp-diagram-title">Shared Kotlin Multiplatform architecture</title>
+        <title id="kmp-diagram-title">{t("Shared Kotlin Multiplatform architecture", "Architecture partagée Kotlin Multiplatform")}</title>
         <desc id="kmp-diagram-description">
-          A shared KMP core branches to Android and iOS, with Kotlin, Compose, and Swift shown beneath the platform apps.
+          {t(
+            "A shared KMP core branches to Android and iOS, with Kotlin, Compose, and Swift shown beneath the platform apps.",
+            "Un socle KMP partagé se ramifie vers Android et iOS, avec Kotlin, Compose et Swift sous les applications.",
+          )}
         </desc>
 
         <defs>
@@ -294,7 +299,7 @@ export default function CrossPlatformDiagram() {
             height={56}
             icon={<BrandIcon name="kmp" size={22} />}
             label="KMP"
-            sublabel="SHARED CODE"
+            sublabel={t("SHARED CODE", "CODE PARTAGÉ")}
             isActive
             reduceMotion={reduceMotion}
         />

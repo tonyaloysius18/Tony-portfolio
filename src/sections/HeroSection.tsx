@@ -1,13 +1,22 @@
 import { ArrowUpRight } from "lucide-react";
+import CodeCard from "../components/CodeCard";
 import FadeIn from "../components/FadeIn";
+import LanguageSwitch from "../components/LanguageSwitch";
 import Magnet from "../components/Magnet";
 import NameShuffle from "../components/NameShuffle";
+import { useLanguage } from "../i18n/language";
 
-const NAV_LINKS = ["About", "Services", "Projects"];
+const NAV_LINKS = [
+  { id: "about", label: { en: "About", fr: "À propos" } },
+  { id: "services", label: { en: "Services", fr: "Services" } },
+  { id: "projects", label: { en: "Projects", fr: "Projets" } },
+];
 
 const PORTRAIT_URL = "/portrait.webp";
 
 export default function HeroSection() {
+  const { lang, t } = useLanguage();
+
   return (
       <section
           className="relative flex min-h-[100svh] flex-col"
@@ -25,12 +34,12 @@ export default function HeroSection() {
 
           <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
             {NAV_LINKS.map((link, i) => (
-                <span key={link} className="flex items-center gap-8">
+                <span key={link.id} className="flex items-center gap-8">
               <a
-                  href={`#${link.toLowerCase()}`}
+                  href={`#${link.id}`}
                   className="group relative py-1 text-[#D7E2EA] font-medium uppercase tracking-wider text-sm"
               >
-                {link}
+                {link.label[lang]}
                 <span
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[#D7E2EA]/70 transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
@@ -43,12 +52,15 @@ export default function HeroSection() {
             ))}
           </div>
 
-          <a
-              href="#contact"
-              className="border border-[#D7E2EA]/40 text-[#D7E2EA] uppercase tracking-wider text-xs sm:text-sm font-medium px-4 py-2 sm:px-5 sm:py-2.5 rounded-md hover:border-[#D7E2EA] transition-colors"
-          >
-            Contact
-          </a>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <a
+                href="#contact"
+                className="border border-[#D7E2EA]/40 text-[#D7E2EA] uppercase tracking-wider text-xs sm:text-sm font-medium px-4 py-2 sm:px-5 sm:py-2.5 rounded-md hover:border-[#D7E2EA] transition-colors"
+            >
+              Contact
+            </a>
+            <LanguageSwitch />
+          </div>
         </FadeIn>
 
         <div className="relative flex min-h-0 flex-1 items-center justify-center px-6">
@@ -65,15 +77,19 @@ export default function HeroSection() {
               className="absolute inset-x-0 top-[clamp(1rem,4svh,2.5rem)] z-20"
           >
             <h1
-                aria-label="Hi, I'm Tony."
+                aria-label={t("Hi, I'm Tony.", "Je suis Tony.")}
                 className="mx-6 md:mx-10 text-center uppercase leading-none whitespace-nowrap"
                 style={{
                   fontFamily: '"Black Ops One", sans-serif',
-                  fontSize: "clamp(2.5rem, min(14.5vw, 18svh), 190px)",
+                  // The French greeting is wider, so it is set a little smaller.
+                  fontSize: t(
+                    "clamp(2.5rem, min(14.5vw, 18svh), 190px)",
+                    "clamp(2.1rem, min(12.5vw, 18svh), 170px)",
+                  ),
                   letterSpacing: "-0.015em",
                 }}
             >
-              <NameShuffle />
+              <NameShuffle intro={t("hi, i'm", "je suis")} />
             </h1>
           </FadeIn>
 
@@ -98,11 +114,11 @@ export default function HeroSection() {
           </FadeIn>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 px-6 md:px-10 pb-8 md:pb-10">
+        <div className="relative flex flex-col md:flex-row md:items-end md:justify-between gap-8 px-6 md:px-10 pb-8 md:pb-10">
           <FadeIn delay={0.5} y={20} className="flex flex-col gap-4">
             <a
                 href="#contact"
-                aria-label="YNOT Labs, freelance mobile app studio"
+                aria-label={t("YNOT Labs, freelance mobile app studio", "YNOT Labs, studio freelance d’applications mobiles")}
                 className="inline-flex w-fit items-center gap-3 rounded-full border border-[#D7E2EA]/18 bg-[#D7E2EA]/[0.04] py-2 pl-4 pr-5 transition-colors duration-300 hover:border-[#D7E2EA]/40"
             >
               <img
@@ -114,14 +130,17 @@ export default function HeroSection() {
               />
               <span className="h-3 w-px bg-[#D7E2EA]/25" />
               <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#D7E2EA]/62 sm:text-[11px]">
-                Freelance studio
+                {t("Freelance studio", "Studio freelance")}
               </span>
             </a>
             <p
                 className="text-[#D7E2EA] font-light max-w-sm"
                 style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.15rem)" }}
             >
-              Mobile app developer crafting fast, reliable Android and iOS experiences.
+              {t(
+                "Mobile app developer crafting fast, reliable Android and iOS experiences.",
+                "Développeur mobile, je crée des expériences Android et iOS rapides et fiables.",
+              )}
             </p>
             <p className="text-[#D7E2EA]/50 uppercase tracking-widest text-xs">
               Kotlin Multiplatform · Compose · REST API · Ktor
@@ -131,14 +150,23 @@ export default function HeroSection() {
                   href="#projects"
                   className="inline-flex items-center gap-2 bg-[#D7E2EA] text-[#0C0C0C] rounded-md px-6 py-3 uppercase tracking-wide text-xs sm:text-sm font-semibold hover:bg-white transition-colors"
               >
-                View my work
+                {t("View my work", "Voir mes projets")}
                 <ArrowUpRight size={16} strokeWidth={2.5} />
               </a>
             </div>
             <div className="flex items-center gap-2 text-[#D7E2EA]/70 text-xs sm:text-sm mt-1">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              Available for selected projects
+              {t("Available for selected projects", "Disponible pour de nouveaux projets")}
             </div>
+          </FadeIn>
+
+          {/* Sits in the gap under the portrait; only where it clears the two text columns. */}
+          <FadeIn
+              delay={0.7}
+              y={20}
+              className="absolute bottom-10 left-1/2 hidden w-[min(380px,calc(100vw-880px))] -translate-x-1/2 min-[1200px]:block"
+          >
+            <CodeCard />
           </FadeIn>
 
           <FadeIn
@@ -146,7 +174,7 @@ export default function HeroSection() {
               y={20}
               className="flex flex-col items-start md:items-end gap-3 text-[#D7E2EA]/60 text-xs sm:text-sm"
           >
-            <span>Based in France · Working worldwide</span>
+            <span>{t("Based in France · Working worldwide", "Basé en France · Missions partout dans le monde")}</span>
           </FadeIn>
         </div>
       </section>

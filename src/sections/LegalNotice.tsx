@@ -34,7 +34,7 @@ export default function LegalNotice() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#080909] px-5 py-12 text-[#D7E2EA] sm:px-8 sm:py-16 md:px-10">
+    <main lang="fr" className="min-h-screen bg-[#080909] px-5 py-12 text-[#D7E2EA] sm:px-8 sm:py-16 md:px-10">
       <div className="mx-auto max-w-3xl">
         <a
           href="/"

@@ -71,8 +71,8 @@ function useGlitch(disabled: boolean) {
   return { slots, elapsed, offsets };
 }
 
-/** "hi, i'm ynot." that glitches into "hi, i'm tony.", each letter crossing to its new place. */
-export default function NameShuffle() {
+/** "hi, i'm ynot." (or the French intro) that glitches into "hi, i'm tony.", each letter crossing to its new place. */
+export default function NameShuffle({ intro }: { intro: string }) {
   const reduceMotion = Boolean(useReducedMotion());
   const { slots, elapsed, offsets } = useGlitch(reduceMotion);
 
@@ -87,7 +87,7 @@ export default function NameShuffle() {
 
   return (
     <span aria-hidden="true">
-      <span className={PIECE}>hi, i&apos;m</span>{" "}
+      <span className={PIECE}>{intro}</span>{" "}
       {letters.map((letter, i) => {
         const jitter = glitching ? (noise(frame, i, 1) - 0.5) * 0.5 * strength : 0;
         const swapped = glitching && noise(frame, i, 2) < 0.4 * strength;

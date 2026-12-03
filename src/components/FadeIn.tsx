@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import type { ElementType, ReactNode } from "react";
+import { useMemo, type ElementType, type ReactNode } from "react";
 
 interface FadeInProps {
   children: ReactNode;
@@ -24,7 +24,8 @@ export default function FadeIn({
   as = "div",
   once = true,
 }: FadeInProps) {
-  const MotionTag = motion.create(as);
+  // Kept stable so re-rendering (for example on a language change) does not remount the content.
+  const MotionTag = useMemo(() => motion.create(as), [as]);
   const reduceMotion = useReducedMotion();
 
   return (

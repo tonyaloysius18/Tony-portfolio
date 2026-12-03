@@ -11,91 +11,93 @@ import {
   Smartphone,
   X,
 } from "lucide-react";
+import LanguageSwitch from "../components/LanguageSwitch";
 import StoreTestingIndicator from "../components/StoreTestingIndicator";
+import { useLanguage } from "../i18n/language";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const SCREENS = [
   {
     src: "/projects/itinera/trip_home.webp",
-    label: "01 · Trip home",
-    title: "Every journey in one place",
-    description: "Upcoming and previous trips stay organised in one shared home.",
+    label: { en: "01 · Trip home", fr: "01 · Accueil" },
+    title: { en: "Every journey in one place", fr: "Tous vos voyages réunis" },
+    description: { en: "Upcoming and previous trips stay organised in one shared home.", fr: "Voyages à venir et passés restent organisés dans un même espace partagé." },
   },
   {
     src: "/projects/itinera/nera_chat.webp",
-    label: "02 · Plan with Nera",
-    title: "Plan the trip with Nera",
-    description: "An AI trip planner drafts a day-by-day itinerary from a single request.",
+    label: { en: "02 · Plan with Nera", fr: "02 · Planifier avec Nera" },
+    title: { en: "Plan the trip with Nera", fr: "Préparer le voyage avec Nera" },
+    description: { en: "An AI trip planner drafts a day-by-day itinerary from a single request.", fr: "Un assistant IA prépare un itinéraire jour par jour à partir d’une seule demande." },
   },
   {
     src: "/projects/itinera/traveller.webp",
-    label: "03 · Travellers",
-    title: "Keep the travel crew in sync",
-    description: "Invite travellers and keep everyone connected to the shared trip.",
+    label: { en: "03 · Travellers", fr: "03 · Voyageurs" },
+    title: { en: "Keep the travel crew in sync", fr: "Garder le groupe synchronisé" },
+    description: { en: "Invite travellers and keep everyone connected to the shared trip.", fr: "Invitez les voyageurs et gardez tout le monde connecté au voyage partagé." },
   },
   {
     src: "/projects/itinera/trip_detail.webp",
-    label: "04 · Itinerary",
-    title: "Build the trip together",
-    description: "A day-by-day plan keeps each stop in the right order for the group.",
+    label: { en: "04 · Itinerary", fr: "04 · Itinéraire" },
+    title: { en: "Build the trip together", fr: "Construire le voyage à plusieurs" },
+    description: { en: "A day-by-day plan keeps each stop in the right order for the group.", fr: "Un programme jour par jour garde chaque étape dans le bon ordre pour le groupe." },
   },
   {
     src: "/projects/itinera/calender.webp",
-    label: "05 · Calendar",
-    title: "See the journey day by day",
-    description: "Flights, trains and activities stay organised chronologically across the trip.",
+    label: { en: "05 · Calendar", fr: "05 · Calendrier" },
+    title: { en: "See the journey day by day", fr: "Voir le voyage jour par jour" },
+    description: { en: "Flights, trains and activities stay organised chronologically across the trip.", fr: "Vols, trains et activités restent classés chronologiquement sur tout le voyage." },
   },
   {
     src: "/projects/itinera/checklist.webp",
-    label: "06 · Checklist",
-    title: "Remember what to pack",
-    description: "A trip checklist keeps documents, essentials and travel gear ready before departure.",
+    label: { en: "06 · Checklist", fr: "06 · Liste" },
+    title: { en: "Remember what to pack", fr: "Ne rien oublier" },
+    description: { en: "A trip checklist keeps documents, essentials and travel gear ready before departure.", fr: "Une liste de voyage prépare documents, indispensables et équipement avant le départ." },
   },
   {
     src: "/projects/itinera/document.webp",
-    label: "07 · Documents",
-    title: "Keep every ticket close",
-    description: "Tickets and travel documents remain available inside their trip.",
+    label: { en: "07 · Documents", fr: "07 · Documents" },
+    title: { en: "Keep every ticket close", fr: "Garder ses billets à portée" },
+    description: { en: "Tickets and travel documents remain available inside their trip.", fr: "Billets et documents de voyage restent disponibles dans leur voyage." },
   },
   {
     src: "/projects/itinera/expense.webp",
-    label: "08 · Expenses",
-    title: "Split costs without friction",
-    description: "Group expenses provide a clear balance for every traveller.",
+    label: { en: "08 · Expenses", fr: "08 · Dépenses" },
+    title: { en: "Split costs without friction", fr: "Partager les frais simplement" },
+    description: { en: "Group expenses provide a clear balance for every traveller.", fr: "Les dépenses de groupe donnent un solde clair à chaque voyageur." },
   },
   {
     src: "/projects/itinera/currency.webp",
-    label: "09 · Currency",
-    title: "Understand spending anywhere",
-    description: "Convert currencies and keep international spending easier to understand while travelling.",
+    label: { en: "09 · Currency", fr: "09 · Devises" },
+    title: { en: "Understand spending anywhere", fr: "Suivre ses dépenses partout" },
+    description: { en: "Convert currencies and keep international spending easier to understand while travelling.", fr: "Convertissez les devises et comprenez plus facilement vos dépenses à l’étranger." },
   },
 ];
 
 const PRINCIPLES = [
-  "One shared source of truth for the group",
-  "Fast access to plans and documents while travelling",
-  "Clear ownership and balances for shared expenses",
+  { en: "One shared source of truth for the group", fr: "Une source de vérité commune pour le groupe" },
+  { en: "Fast access to plans and documents while travelling", fr: "Un accès rapide au programme et aux documents en voyage" },
+  { en: "Clear ownership and balances for shared expenses", fr: "Des dépenses partagées avec payeurs et soldes clairs" },
 ];
 
 const ARCHITECTURE = [
   {
     icon: Layers3,
-    eyebrow: "Shared foundation",
+    eyebrow: { en: "Shared foundation", fr: "Socle partagé" },
     title: "Kotlin Multiplatform",
-    description: "Shared product logic keeps the core experience consistent across Android and iOS.",
+    description: { en: "Shared product logic keeps the core experience consistent across Android and iOS.", fr: "La logique produit partagée garde une expérience cohérente sur Android et iOS." },
   },
   {
     icon: Smartphone,
-    eyebrow: "Platform experience",
+    eyebrow: { en: "Platform experience", fr: "Expérience native" },
     title: "Compose + SwiftUI",
-    description: "Each interface keeps the interaction patterns and integrations users expect from its platform.",
+    description: { en: "Each interface keeps the interaction patterns and integrations users expect from its platform.", fr: "Chaque interface conserve les interactions et intégrations attendues sur sa plateforme." },
   },
   {
     icon: Database,
-    eyebrow: "Connected product",
+    eyebrow: { en: "Connected product", fr: "Produit connecté" },
     title: "Firebase",
-    description: "Trips, documents and group expenses stay connected for the people travelling together.",
+    description: { en: "Trips, documents and group expenses stay connected for the people travelling together.", fr: "Voyages, documents et dépenses restent connectés entre les personnes qui voyagent ensemble." },
   },
 ];
 
@@ -116,6 +118,7 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
 }
 
 export default function ItineraCaseStudy() {
+  const { lang, t } = useLanguage();
   const [activeScreen, setActiveScreen] = useState(0);
   const [hoveredScreen, setHoveredScreen] = useState<number | null>(null);
   const [expandedScreen, setExpandedScreen] = useState<number | null>(null);
@@ -158,11 +161,11 @@ export default function ItineraCaseStudy() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Itinera Case Study | Tony Aloysius";
+    document.title = t("Itinera Case Study | Tony Aloysius", "Étude de cas Itinera | Tony Aloysius");
     return () => {
       document.title = previousTitle;
     };
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (window.matchMedia("(min-width: 1024px)").matches) return;
@@ -214,11 +217,14 @@ export default function ItineraCaseStudy() {
             className="group inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#D7E2EA]/68 transition-colors hover:text-[#D7E2EA]"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            Back to projects
+            {t("Back to projects", "Retour aux projets")}
           </a>
-          <span className="hidden text-xs uppercase tracking-[0.18em] text-[#D7E2EA]/40 sm:block">
-            Product case study · 01
-          </span>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <span className="hidden text-xs uppercase tracking-[0.18em] text-[#D7E2EA]/40 sm:block">
+              {t("Product case study · 01", "Étude de cas produit · 01")}
+            </span>
+            <LanguageSwitch />
+          </div>
         </div>
       </nav>
 
@@ -233,13 +239,13 @@ export default function ItineraCaseStudy() {
           >
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#B600A8] sm:text-sm">
-                Personal product · Android & iOS
+                {t("Personal product · Android & iOS", "Produit personnel · Android et iOS")}
               </p>
               <h1 className="mt-5 text-[clamp(4rem,12vw,9rem)] font-black uppercase leading-[0.82] tracking-[0.035em]">
                 Itinera
               </h1>
               <p className="mt-7 max-w-xl text-lg font-light leading-relaxed text-[#D7E2EA]/66 sm:text-xl">
-                A cross-platform travel companion for shared itineraries, ticket storage and group expenses.
+                {t("A cross-platform travel companion for shared itineraries, ticket storage and group expenses.", "Un compagnon de voyage multiplateforme\u00a0: itinéraires partagés, billets et dépenses de groupe.")}
               </p>
               <div className="mt-8 flex flex-wrap gap-2">
                 {['Kotlin Multiplatform', 'Compose', 'SwiftUI', 'Firebase'].map((item) => (
@@ -256,7 +262,7 @@ export default function ItineraCaseStudy() {
             <div className="overflow-hidden rounded-[26px] border border-[#D7E2EA]/18 bg-[#0C0C0C] shadow-[0_36px_110px_rgba(0,0,0,0.5)] sm:rounded-[36px]">
               <img
                 src="/projects/itinera/feature_graphic.webp"
-                alt="Itinera product banner"
+                alt={t("Itinera product banner", "Bannière du produit Itinera")}
                 width="1794"
                 height="478"
                 fetchPriority="high"
@@ -273,7 +279,7 @@ export default function ItineraCaseStudy() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={`${SCREENS[expandedScreen].title} full-size screenshot`}
+            aria-label={`${SCREENS[expandedScreen].title[lang]} — ${t("full-size screenshot", "capture en grand format")}`}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 p-4 backdrop-blur-xl sm:p-8"
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -283,7 +289,7 @@ export default function ItineraCaseStudy() {
             <button
               type="button"
               onClick={() => setExpandedScreen(null)}
-              aria-label="Close full-size image"
+              aria-label={t("Close full-size image", "Fermer l’image en grand format")}
               className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-10 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition-colors hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4DCC] sm:right-8"
             >
               <X className="h-5 w-5" />
@@ -299,12 +305,12 @@ export default function ItineraCaseStudy() {
             >
               <img
                 src={SCREENS[expandedScreen].src}
-                alt={SCREENS[expandedScreen].title}
+                alt={SCREENS[expandedScreen].title[lang]}
                 className="min-h-0 max-h-[calc(100dvh-8rem)] max-w-full rounded-[20px] object-contain shadow-[0_32px_100px_rgba(0,0,0,0.8)]"
               />
               <figcaption className="text-center">
-                <span className="block text-sm font-semibold text-white">{SCREENS[expandedScreen].title}</span>
-                <span className="mt-1 block text-xs text-white/55">Tap outside the image to close</span>
+                <span className="block text-sm font-semibold text-white">{SCREENS[expandedScreen].title[lang]}</span>
+                <span className="mt-1 block text-xs text-white/55">{t("Tap outside the image to close", "Touchez à côté de l’image pour fermer")}</span>
               </figcaption>
             </motion.figure>
           </motion.div>
@@ -314,20 +320,23 @@ export default function ItineraCaseStudy() {
       <section className="border-y border-[#D7E2EA]/10 bg-[#0C0C0C] px-4 py-16 sm:px-6 sm:py-24 lg:px-10">
         <Reveal className="mx-auto grid max-w-[1300px] gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-[#B600A8]">The challenge</p>
+            <p className="text-xs uppercase tracking-[0.22em] text-[#B600A8]">{t("The challenge", "Le défi")}</p>
             <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-5xl">
-              Group travel creates scattered information.
+              {t("Group travel creates scattered information.", "Voyager en groupe disperse les informations.")}
             </h2>
           </div>
           <div>
             <p className="text-lg font-light leading-relaxed text-[#D7E2EA]/66 sm:text-2xl sm:leading-relaxed">
-              Plans live in messages, tickets stay in different inboxes, and shared costs are remembered by different people. Itinera brings those essential parts of a trip into one focused product.
+              {t(
+                "Plans live in messages, tickets stay in different inboxes, and shared costs are remembered by different people. Itinera brings those essential parts of a trip into one focused product.",
+                "Le programme vit dans les messages, les billets dorment dans différentes boîtes mail et chacun retient une partie des dépenses. Itinera réunit ces éléments essentiels d’un voyage dans un seul produit.",
+              )}
             </p>
             <ul className="mt-9 grid gap-3">
               {PRINCIPLES.map((principle) => (
-                <li key={principle} className="flex items-center gap-3 border-t border-[#D7E2EA]/12 py-4 text-sm text-[#D7E2EA]/76 sm:text-base">
+                <li key={principle.en} className="flex items-center gap-3 border-t border-[#D7E2EA]/12 py-4 text-sm text-[#D7E2EA]/76 sm:text-base">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-[#9A4DCC]" />
-                  {principle}
+                  {principle[lang]}
                 </li>
               ))}
             </ul>
@@ -339,11 +348,11 @@ export default function ItineraCaseStudy() {
         <div className="mx-auto max-w-[1400px]">
           <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-[#B600A8]">Explore the product</p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">One trip, one continuous flow.</h2>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#B600A8]">{t("Explore the product", "Découvrir le produit")}</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">{t("One trip, one continuous flow.", "Un voyage, un parcours continu.")}</h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#D7E2EA]/55 sm:text-base">
-              Select each stage to move through the core journey.
+              {t("Select each stage to move through the core journey.", "Sélectionnez une étape pour parcourir le trajet principal.")}
             </p>
           </Reveal>
 
@@ -352,7 +361,7 @@ export default function ItineraCaseStudy() {
               ref={tabListRef}
               className="order-2 flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:order-1 lg:grid lg:max-h-[620px] lg:gap-1 lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:pr-1"
               role="tablist"
-              aria-label="Itinera product flow"
+              aria-label={t("Itinera product flow", "Parcours du produit Itinera")}
               onMouseLeave={clearPreview}
               onBlurCapture={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -378,8 +387,8 @@ export default function ItineraCaseStudy() {
                         : "border-[#D7E2EA]/12 bg-[#D7E2EA]/[0.018] opacity-100 hover:border-[#D7E2EA]/28"
                   }`}
                 >
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#D7E2EA]/42">{item.label}</span>
-                  <span className="block text-base font-medium text-[#D7E2EA] sm:text-lg lg:text-base">{item.title}</span>
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#D7E2EA]/42">{item.label[lang]}</span>
+                  <span className="block text-base font-medium text-[#D7E2EA] sm:text-lg lg:text-base">{item.title[lang]}</span>
                 </button>
               ))}
             </div>
@@ -422,7 +431,7 @@ export default function ItineraCaseStudy() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(118,33,176,0.1),transparent_62%)]" />
               <div className="pointer-events-none absolute inset-x-[22%] top-[18%] h-[48%] rounded-full bg-[#7621B0]/5 blur-[90px]" />
               <span className="absolute left-1/2 top-5 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#9A4DCC]/40 bg-[#7621B0]/12 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-[#D7E2EA]/68">
-                {screen.label}
+                {screen.label[lang]}
               </span>
 
               <div
@@ -439,7 +448,7 @@ export default function ItineraCaseStudy() {
                     <button
                       key={item.src}
                       type="button"
-                      aria-label={isActive ? `${item.title}, open full-size image` : `Show ${item.title}`}
+                      aria-label={isActive ? `${item.title[lang]}, ${t("open full-size image", "ouvrir en grand format")}` : `${t("Show", "Afficher")} ${item.title[lang]}`}
                       aria-pressed={isActive}
                       tabIndex={distance <= 2 ? 0 : -1}
                       onClick={() => {
@@ -482,8 +491,8 @@ export default function ItineraCaseStudy() {
               </div>
 
               <div className="absolute inset-x-4 bottom-5 z-30 text-center sm:inset-x-8 sm:bottom-6">
-                <h3 className="text-lg font-semibold text-[#D7E2EA] sm:text-xl">{screen.title}</h3>
-                <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#D7E2EA]/58 sm:text-base">{screen.description}</p>
+                <h3 className="text-lg font-semibold text-[#D7E2EA] sm:text-xl">{screen.title[lang]}</h3>
+                <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#D7E2EA]/58 sm:text-base">{screen.description[lang]}</p>
               </div>
             </div>
           </div>
@@ -495,10 +504,10 @@ export default function ItineraCaseStudy() {
           <Reveal>
             <div className="flex items-center gap-3 text-[#B600A8]">
               <Route className="h-5 w-5" />
-              <p className="text-xs uppercase tracking-[0.22em]">Technical direction</p>
+              <p className="text-xs uppercase tracking-[0.22em]">{t("Technical direction", "Orientation technique")}</p>
             </div>
             <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">
-              Shared where it creates leverage. Native where it shapes the experience.
+              {t("Shared where it creates leverage. Native where it shapes the experience.", "Partagé là où c’est un levier. Natif là où cela façonne l’expérience.")}
             </h2>
           </Reveal>
 
@@ -507,9 +516,9 @@ export default function ItineraCaseStudy() {
               <Reveal key={item.title}>
                 <article className="h-full rounded-[24px] border border-[#D7E2EA]/14 bg-[#D7E2EA]/[0.018] p-6 sm:p-8">
                   <item.icon className="h-6 w-6 text-[#9A4DCC]" />
-                  <p className="mt-8 text-[10px] uppercase tracking-[0.18em] text-[#D7E2EA]/42">0{index + 1} · {item.eyebrow}</p>
+                  <p className="mt-8 text-[10px] uppercase tracking-[0.18em] text-[#D7E2EA]/42">0{index + 1} · {item.eyebrow[lang]}</p>
                   <h3 className="mt-2 text-xl font-semibold sm:text-2xl">{item.title}</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-[#D7E2EA]/58 sm:text-base">{item.description}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#D7E2EA]/58 sm:text-base">{item.description[lang]}</p>
                 </article>
               </Reveal>
             ))}
@@ -519,8 +528,8 @@ export default function ItineraCaseStudy() {
 
       <section className="px-4 py-20 sm:px-6 sm:py-32 lg:px-10">
         <Reveal className="mx-auto max-w-[1100px] rounded-[30px] border border-[#D7E2EA]/18 bg-[linear-gradient(135deg,rgba(182,0,168,0.12),rgba(118,33,176,0.16))] p-7 text-center sm:rounded-[42px] sm:p-14">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#D7E2EA]/48">Have a mobile product in mind?</p>
-          <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.04em] sm:text-6xl">Let’s turn the idea into a focused product.</h2>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#D7E2EA]/48">{t("Have a mobile product in mind?", "Un produit mobile en tête\u00a0?")}</p>
+          <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.04em] sm:text-6xl">{t("Let’s turn the idea into a focused product.", "Transformons l’idée en un produit ciblé.")}</h2>
           <a
             href="/#contact"
             onClick={(event) => {
@@ -537,7 +546,7 @@ export default function ItineraCaseStudy() {
             }}
             className="mt-9 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#D7E2EA] px-7 text-sm font-semibold uppercase tracking-[0.12em] text-[#080909] transition-transform hover:-translate-y-1"
           >
-            Start a conversation
+            {t("Start a conversation", "Démarrer la discussion")}
             <ArrowUpRight className="h-5 w-5" />
           </a>
         </Reveal>

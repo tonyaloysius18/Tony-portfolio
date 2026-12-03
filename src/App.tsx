@@ -1,16 +1,19 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { useLanguage } from "./i18n/language";
 
 const PortfolioHome = lazy(() => import("./PortfolioHome"));
 const ItineraCaseStudy = lazy(() => import("./sections/ItineraCaseStudy"));
 const LegalNotice = lazy(() => import("./sections/LegalNotice"));
 
 function RouteLoading() {
+  const { t } = useLanguage();
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#080909] text-[#D7E2EA]">
-      <div className="flex flex-col items-center gap-4" role="status" aria-label="Loading page">
+      <div className="flex flex-col items-center gap-4" role="status" aria-label={t("Loading page", "Chargement de la page")}>
         <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#D7E2EA]/15 border-t-[#B600A8]" />
         <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#D7E2EA]/50">
-          Loading
+          {t("Loading", "Chargement")}
         </span>
       </div>
     </div>

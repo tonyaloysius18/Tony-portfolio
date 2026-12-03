@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "../i18n/language";
 
 interface TechConveyorProps {
     items: string[];
@@ -14,6 +15,7 @@ function TechPill({ item }: { item: string }) {
 }
 
 export default function TechConveyor({ items }: TechConveyorProps) {
+    const { t } = useLanguage();
     const reduceMotion = useReducedMotion();
     const containerRef = useRef<HTMLDivElement>(null);
     const sampleRef = useRef<HTMLDivElement>(null);
@@ -95,7 +97,7 @@ export default function TechConveyor({ items }: TechConveyorProps) {
             ) : (
                 <motion.div
                     key={repeatCount}
-                    aria-label={`Toolkit: ${items.join(", ")}`}
+                    aria-label={`${t("Toolkit:", "Outils\u00a0:")} ${items.join(", ")}`}
                     className="flex w-max py-1"
                     animate={{ x: ["0%", "-50%"] }}
                     transition={{
