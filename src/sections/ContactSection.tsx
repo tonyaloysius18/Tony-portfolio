@@ -69,7 +69,7 @@ const BUSINESS_DETAILS = [
   { label: "Trading name", value: "YNOT Labs" },
   { label: "SIREN", value: "108 766 288" },
   { label: "SIRET", value: "108 766 288 00014" },
-  { label: "APE code", value: "58.29C - Software publishing" },
+  { label: "APE code", value: "62.01Z - Computer programming" },
   { label: "Registered (RNE)", value: "14 August 2026" },
   { label: "Address", value: "5 Rue Arnaud Baric, 31300 Toulouse, France" },
 ];
