@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import FadeIn from "../components/FadeIn";
 import Magnet from "../components/Magnet";
+import NameShuffle from "../components/NameShuffle";
 
 const NAV_LINKS = ["About", "Services", "Projects"];
 
@@ -64,14 +65,15 @@ export default function HeroSection() {
               className="absolute inset-x-0 top-[clamp(1rem,4svh,2.5rem)] z-20"
           >
             <h1
-                className="hero-heading mx-6 md:mx-10 text-center uppercase leading-none whitespace-nowrap"
+                aria-label="Hi, I'm Tony."
+                className="mx-6 md:mx-10 text-center uppercase leading-none whitespace-nowrap"
                 style={{
                   fontFamily: '"Black Ops One", sans-serif',
                   fontSize: "clamp(2.5rem, min(14.5vw, 18svh), 190px)",
                   letterSpacing: "-0.015em",
                 }}
             >
-              hi, i&apos;m tony.
+              <NameShuffle />
             </h1>
           </FadeIn>
 
