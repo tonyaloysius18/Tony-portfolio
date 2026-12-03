@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and local deployment settings
+.env
+.env.*
+!.env.example
+.vercel

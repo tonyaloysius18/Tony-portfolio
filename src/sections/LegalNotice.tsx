@@ -128,6 +128,11 @@ export default function LegalNotice() {
               de vous identifier. Aucun cookie de suivi ni outil de mesure d’audience tiers n’est utilisé.
             </p>
             <p>
+              <strong className="font-medium text-[#D7E2EA]/86">Protection contre les abus.</strong> Pour
+              limiter le nombre d’envois et de requêtes, une empreinte (hachage) de votre adresse IP est
+              conservée 24 heures au maximum, sur la base de l’intérêt légitime à sécuriser le site.
+            </p>
+            <p>
               Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d’un droit d’accès,
               de rectification, d’effacement, d’opposition et de limitation du traitement de vos données.
               Pour l’exercer, écrivez à{" "}

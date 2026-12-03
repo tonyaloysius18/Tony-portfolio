@@ -267,6 +267,7 @@ export default function ContactSection() {
                 <input
                     required
                     name="name"
+                    maxLength={120}
                     type="text"
                     autoComplete="name"
                     placeholder={t("YOUR NAME", "VOTRE NOM")}
@@ -279,6 +280,7 @@ export default function ContactSection() {
                 <input
                     required
                     name="email"
+                    maxLength={200}
                     type="email"
                     autoComplete="email"
                     placeholder={t("EMAIL", "E-MAIL")}
@@ -291,6 +293,7 @@ export default function ContactSection() {
                 <textarea
                     required
                     name="message"
+                    maxLength={5000}
                     rows={6}
                     placeholder={t("TELL ME ABOUT THE PROJECT", "PARLEZ-MOI DU PROJET")}
                     className={`${FIELD_CLASS} min-h-40 resize-y sm:min-h-44`}
