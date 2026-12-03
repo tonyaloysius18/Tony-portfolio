@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import CodeCard from "../components/CodeCard";
 import FadeIn from "../components/FadeIn";
 import LanguageSwitch from "../components/LanguageSwitch";
@@ -32,9 +33,9 @@ export default function HeroSection() {
             TA.
           </a>
 
-          <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
             {NAV_LINKS.map((link, i) => (
-                <span key={link.id} className="flex items-center gap-8">
+                <span key={link.id} className="flex items-center gap-5 lg:gap-8">
               <a
                   href={`#${link.id}`}
                   className="group relative py-1 text-[#D7E2EA] font-medium uppercase tracking-wider text-sm"
@@ -63,7 +64,24 @@ export default function HeroSection() {
           </div>
         </FadeIn>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center px-6">
+        {/*
+          The portrait is sized from the height left under the heading, so it never covers the letters.
+          On very short screens this area keeps a minimum height and the page scrolls instead.
+        */}
+        <div
+            className="relative flex flex-1 items-center justify-center px-6"
+            style={
+              {
+                "--title-top": "clamp(1rem, 4svh, 2.5rem)",
+                // The French greeting is wider, so it is set a little smaller.
+                "--title-size": t(
+                  "clamp(2.5rem, min(14.5vw, 18svh), 190px)",
+                  "clamp(2.1rem, min(12.5vw, 18svh), 170px)",
+                ),
+                minHeight: "calc(var(--title-top) + var(--title-size) * 0.72 + 13.5rem)",
+              } as CSSProperties
+            }
+        >
           <div
               className="pointer-events-none absolute left-1/2 top-1/2 h-[clamp(360px,min(55vw,70svh),680px)] w-[clamp(360px,min(55vw,70svh),680px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
               style={{
@@ -74,18 +92,14 @@ export default function HeroSection() {
           <FadeIn
               delay={0.15}
               y={40}
-              className="absolute inset-x-0 top-[clamp(1rem,4svh,2.5rem)] z-20"
+              className="absolute inset-x-0 top-[var(--title-top)] z-20"
           >
             <h1
                 aria-label={t("Hi, I'm Tony.", "Je suis Tony.")}
                 className="mx-6 md:mx-10 text-center uppercase leading-none whitespace-nowrap"
                 style={{
                   fontFamily: '"Black Ops One", sans-serif',
-                  // The French greeting is wider, so it is set a little smaller.
-                  fontSize: t(
-                    "clamp(2.5rem, min(14.5vw, 18svh), 190px)",
-                    "clamp(2.1rem, min(12.5vw, 18svh), 170px)",
-                  ),
+                  fontSize: "var(--title-size)",
                   letterSpacing: "-0.015em",
                 }}
             >
@@ -93,29 +107,32 @@ export default function HeroSection() {
             </h1>
           </FadeIn>
 
-          <FadeIn
-              delay={0.4}
-              y={30}
-              className="absolute bottom-0 left-1/2 z-30 w-[clamp(195px,min(26vw,33svh),375px)] -translate-x-1/2"
-          >
-            <Magnet
-                padding={150}
-                strength={3}
-                activeTransition="transform 0.3s ease-out"
-                inactiveTransition="transform 0.6s ease-in-out"
+          {/* Fills the area, so the portrait can measure its height in cqh. */}
+          <div className="pointer-events-none absolute inset-0 z-30 [container-type:size]">
+            <FadeIn
+                delay={0.4}
+                y={30}
+                className="absolute bottom-0 left-1/2 w-[min(clamp(195px,min(26vw,33svh),375px),calc((100cqh_-_var(--title-top)_-_var(--title-size)_*_0.72)_*_802_/_1027))] -translate-x-1/2"
             >
-              <img
-                  src={PORTRAIT_URL}
-                  alt="Tony Aloysius"
-                  className="w-full h-auto select-none pointer-events-none"
-                  draggable={false}
-              />
-            </Magnet>
-          </FadeIn>
+              <Magnet
+                  padding={150}
+                  strength={3}
+                  activeTransition="transform 0.3s ease-out"
+                  inactiveTransition="transform 0.6s ease-in-out"
+              >
+                <img
+                    src={PORTRAIT_URL}
+                    alt="Tony Aloysius"
+                    className="w-full h-auto select-none pointer-events-none"
+                    draggable={false}
+                />
+              </Magnet>
+            </FadeIn>
+          </div>
         </div>
 
-        <div className="relative flex flex-col md:flex-row md:items-end md:justify-between gap-8 px-6 md:px-10 pb-8 md:pb-10">
-          <FadeIn delay={0.5} y={20} className="flex flex-col gap-4">
+        <div className="relative flex flex-col md:flex-row md:items-end md:justify-between gap-8 px-6 md:px-10 pb-8 md:pb-10 md:[@media(max-height:760px)]:pb-5">
+          <FadeIn delay={0.5} y={20} className="flex flex-col gap-4 md:[@media(max-height:760px)]:gap-2.5">
             <a
                 href="#contact"
                 aria-label={t("YNOT Labs, freelance mobile app studio", "YNOT Labs, studio freelance d’applications mobiles")}
@@ -164,7 +181,7 @@ export default function HeroSection() {
           <FadeIn
               delay={0.7}
               y={20}
-              className="absolute bottom-10 left-1/2 hidden w-[min(380px,calc(100vw-880px))] -translate-x-1/2 min-[1200px]:block"
+              className="absolute bottom-10 md:[@media(max-height:760px)]:bottom-5 left-1/2 hidden w-[min(380px,calc(100vw-880px))] -translate-x-1/2 min-[1200px]:block"
           >
             <CodeCard />
           </FadeIn>

@@ -6,7 +6,10 @@ const END = [...START].reverse();
 
 const SYMBOLS = ["{", "}", "<", ">", "/", ";", "0", "1", "#"];
 
-const HOLD_MS = 1000;
+/** Wait before the first glitch, then how long each name rests in the loop. */
+const FIRST_HOLD_MS = 1000;
+const TONY_HOLD_MS = 5000;
+const YNOT_HOLD_MS = 2000;
 const GLITCH_MS = 1200;
 /** How often the jitter and symbols change. */
 const FRAME_MS = 70;
@@ -36,17 +39,21 @@ function noise(frame: number, letter: number, channel: number) {
 }
 
 /**
- * Runs the glitch once. `offsets` is how far (px) each starting letter has to
- * travel to reach its mirrored place, measured just before it begins.
+ * Glitches from "ynot" to "tony" and back, for as long as the page is open.
+ * `offsets` is how far (px) each resting letter has to travel to reach its
+ * mirrored place, measured just before the glitch begins.
  */
 function useGlitch(disabled: boolean) {
   const slots = useRef<(HTMLSpanElement | null)[]>([]);
+  /** Number of swaps so far: even rests on "ynot", odd on "tony". */
+  const [swaps, setSwaps] = useState(0);
   const [elapsed, setElapsed] = useState(-1);
   const [offsets, setOffsets] = useState<number[]>([]);
 
   useEffect(() => {
     if (disabled) return;
 
+    const hold = swaps === 0 ? FIRST_HOLD_MS : swaps % 2 === 1 ? TONY_HOLD_MS : YNOT_HOLD_MS;
     let frame = 0;
     const timer = window.setTimeout(() => {
       const widths = START.map((_, i) => slots.current[i]?.offsetWidth ?? 0);
@@ -56,29 +63,34 @@ function useGlitch(disabled: boolean) {
       const startedAt = performance.now();
       const tick = () => {
         const now = performance.now() - startedAt;
-        setElapsed(now);
-        if (now < GLITCH_MS) frame = requestAnimationFrame(tick);
+        if (now < GLITCH_MS) {
+          setElapsed(now);
+          frame = requestAnimationFrame(tick);
+        } else {
+          setElapsed(-1);
+          setSwaps((count) => count + 1);
+        }
       };
       tick();
-    }, HOLD_MS);
+    }, hold);
 
     return () => {
       window.clearTimeout(timer);
       cancelAnimationFrame(frame);
     };
-  }, [disabled]);
+  }, [disabled, swaps]);
 
-  return { slots, elapsed, offsets };
+  return { slots, swaps, elapsed, offsets };
 }
 
-/** "hi, i'm ynot." (or the French intro) that glitches into "hi, i'm tony.", each letter crossing to its new place. */
+/** "hi, i'm ynot." (or the French intro) and "hi, i'm tony." glitching into each other, each letter crossing to its new place. */
 export default function NameShuffle({ intro }: { intro: string }) {
   const reduceMotion = Boolean(useReducedMotion());
-  const { slots, elapsed, offsets } = useGlitch(reduceMotion);
+  const { slots, swaps, elapsed, offsets } = useGlitch(reduceMotion);
 
-  const done = reduceMotion || elapsed >= GLITCH_MS;
-  const glitching = !done && elapsed >= 0;
-  const letters = done ? END : START;
+  const glitching = !reduceMotion && elapsed >= 0;
+  // With reduced motion the name simply reads "tony".
+  const letters = reduceMotion || swaps % 2 === 1 ? END : START;
 
   const progress = glitching ? elapsed / GLITCH_MS : 0;
   const travel = ease(clamp((progress - 0.2) / 0.6));
@@ -99,7 +111,7 @@ export default function NameShuffle({ intro }: { intro: string }) {
           <span
             key={letter}
             ref={(node) => {
-              if (!done) slots.current[i] = node;
+              slots.current[i] = node;
             }}
             className="relative inline-block"
             style={{
