@@ -1,16 +1,20 @@
+import { STORE_LINKS, type StoreApp } from "../data/storeLinks";
 import { useLanguage } from "../i18n/language";
 
-export default function StoreTestingIndicator({ compact = false }: { compact?: boolean }) {
+export default function StoreTestingIndicator({ app, compact = false }: { app: StoreApp; compact?: boolean }) {
   const { t } = useLanguage();
   const iconSize = compact ? "h-3 w-3" : "h-3.5 w-3.5";
-  const playStoreUrl = "https://play.google.com/store/apps/details?id=com.itinera.app";
-  const appStoreUrl = "https://apps.apple.com/fr/app/itinera-travel-companion/id6807706225";
+  const { name, appStore, playStore } = STORE_LINKS[app];
   const linkClass =
     "inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm text-[#D7E2EA]/80 transition-colors hover:text-[#D7E2EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B600A8]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0C0C]";
 
   return (
     <div
-      aria-label={t("Itinera is available for the App Store and Google Play", "Itinera est disponible sur l’App Store et Google Play")}
+      aria-label={
+        playStore
+          ? t(`${name} is available on the App Store and Google Play`, `${name} est disponible sur l’App Store et Google Play`)
+          : t(`${name} is available on the App Store`, `${name} est disponible sur l’App Store`)
+      }
       className={`inline-flex max-w-full flex-nowrap items-center gap-x-1.5 whitespace-nowrap rounded-full border border-[#B600A8]/35 bg-[#B600A8]/8 text-[#D7E2EA]/72 min-[380px]:gap-x-2 ${
         compact
           ? "px-2.5 py-1.5 text-[8px] uppercase tracking-[0.1em] md:text-[9px]"
@@ -24,10 +28,10 @@ export default function StoreTestingIndicator({ compact = false }: { compact?: b
       <span className="font-semibold text-[#D7E2EA]">{t("Available", "Disponible")}</span>
       <span aria-hidden="true" className="text-[#D7E2EA]/28">•</span>
       <a
-        href={appStoreUrl}
+        href={appStore}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={t("Download Itinera on the App Store (opens in a new tab)", "Télécharger Itinera sur l’App Store (nouvel onglet)")}
+        aria-label={t(`Download ${name} on the App Store (opens in a new tab)`, `Télécharger ${name} sur l’App Store (nouvel onglet)`)}
         className={linkClass}
       >
         <svg
@@ -41,27 +45,31 @@ export default function StoreTestingIndicator({ compact = false }: { compact?: b
         <span>App Store</span>
         <span aria-hidden="true" className="text-[0.85em] leading-none">&#8599;</span>
       </a>
-      <span aria-hidden="true" className="text-[#D7E2EA]/28">+</span>
-      <a
-        href={playStoreUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t("Download Itinera on Google Play (opens in a new tab)", "Télécharger Itinera sur Google Play (nouvel onglet)")}
-        className={linkClass}
-      >
-        <svg
-          aria-hidden="true"
-          className={`${iconSize} shrink-0`}
-          viewBox="0 0 24 24"
-        >
-          <path fill="#00D7FE" d="M3.2 2.6c-.32.36-.5.9-.5 1.58v15.64c0 .68.18 1.22.5 1.58l.1.1L12.06 12v-.22L3.3 2.5l-.1.1Z" />
-          <path fill="#FFCE00" d="m15 15.2-2.94-3.2v-.22L15 8.58l.08.05 3.48 1.98c.99.56.99 1.48 0 2.05l-3.48 1.98-.08.56Z" />
-          <path fill="#FF3A44" d="M15.08 14.64 12.06 12 3.2 21.4c.5.56 1.34.63 2.28.1l9.6-6.86Z" />
-          <path fill="#00F076" d="M15.08 8.63 5.48 2.17c-.94-.53-1.78-.46-2.28.43l8.86 9.4 3.02-3.37Z" />
-        </svg>
-        <span>Play Store</span>
-        <span aria-hidden="true" className="text-[0.85em] leading-none">&#8599;</span>
-      </a>
+      {playStore && (
+        <>
+          <span aria-hidden="true" className="text-[#D7E2EA]/28">+</span>
+          <a
+            href={playStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t(`Download ${name} on Google Play (opens in a new tab)`, `Télécharger ${name} sur Google Play (nouvel onglet)`)}
+            className={linkClass}
+          >
+            <svg
+              aria-hidden="true"
+              className={`${iconSize} shrink-0`}
+              viewBox="0 0 24 24"
+            >
+              <path fill="#00D7FE" d="M3.2 2.6c-.32.36-.5.9-.5 1.58v15.64c0 .68.18 1.22.5 1.58l.1.1L12.06 12v-.22L3.3 2.5l-.1.1Z" />
+              <path fill="#FFCE00" d="m15 15.2-2.94-3.2v-.22L15 8.58l.08.05 3.48 1.98c.99.56.99 1.48 0 2.05l-3.48 1.98-.08.56Z" />
+              <path fill="#FF3A44" d="M15.08 14.64 12.06 12 3.2 21.4c.5.56 1.34.63 2.28.1l9.6-6.86Z" />
+              <path fill="#00F076" d="M15.08 8.63 5.48 2.17c-.94-.53-1.78-.46-2.28.43l8.86 9.4 3.02-3.37Z" />
+            </svg>
+            <span>Play Store</span>
+            <span aria-hidden="true" className="text-[0.85em] leading-none">&#8599;</span>
+          </a>
+        </>
+      )}
     </div>
   );
 }

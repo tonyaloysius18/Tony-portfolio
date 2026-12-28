@@ -255,7 +255,7 @@ export default function ItineraCaseStudy() {
                 ))}
               </div>
               <div className="mt-5">
-                <StoreTestingIndicator />
+                <StoreTestingIndicator app="itinera" />
               </div>
             </div>
 

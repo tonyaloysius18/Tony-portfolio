@@ -12,6 +12,7 @@ import {
 import LiveProjectButton from "../components/LiveProjectButton";
 import StoreTestingIndicator from "../components/StoreTestingIndicator";
 import RevealHeading from "../components/RevealHeading";
+import type { StoreApp } from "../data/storeLinks";
 import { useLanguage, type Localized } from "../i18n/language";
 
 interface Screenshot {
@@ -29,7 +30,9 @@ interface Project {
     technologies: string[];
     featureGraphic: string;
     screenshots: Screenshot[];
-    comingSoon?: boolean;
+    storeApp: StoreApp;
+    /** Shown under the name in place of the case study button. */
+    note?: Localized;
 }
 
 const PROJECTS: Project[] = [
@@ -44,6 +47,7 @@ const PROJECTS: Project[] = [
         },
         technologies: ["Kotlin Multiplatform", "Compose", "SwiftUI", "Firebase"],
         featureGraphic: "/projects/itinera/feature_graphic.webp",
+        storeApp: "itinera",
         screenshots: [
             {
                 src: "/projects/itinera/trip_home.webp",
@@ -78,7 +82,8 @@ const PROJECTS: Project[] = [
         },
         technologies: ["Kotlin Multiplatform", "Compose", "Ktor", "Firebase"],
         featureGraphic: "/projects/cathopedia/feature_graphic.webp",
-        comingSoon: true,
+        storeApp: "cathopedia",
+        note: { en: "Android version coming soon", fr: "Version Android bientôt" },
         screenshots: [
             {
                 src: "/projects/cathopedia/dashboard.webp",
@@ -263,7 +268,7 @@ function ProjectSummary({
     mobile?: boolean;
     showEyebrow?: boolean;
 }) {
-    const { lang, t } = useLanguage();
+    const { lang } = useLanguage();
 
     return (
         <div
@@ -297,9 +302,9 @@ function ProjectSummary({
                     </h3>
 
                     <div className="flex w-full items-end">
-                        {project.comingSoon ? (
+                        {project.note ? (
                             <span className="inline-flex h-[34px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D7E2EA]/28 px-3 text-[8px] font-semibold uppercase tracking-[0.11em] text-[#D7E2EA]/65 md:h-10 md:px-3.5 md:text-[9px] xl:text-[10px]">
-                {t("Cooking now • Serving late 2026", "En préparation • Fin 2026")}
+                {project.note[lang]}
               </span>
                         ) : (
                             <div className="inline-flex h-[34px] w-full shrink-0 items-center md:h-10 [&>*]:!inline-flex [&>*]:!h-[34px] md:[&>*]:!h-10 [&>*]:!w-full [&>*]:!items-center [&>*]:!justify-center [&>*]:!whitespace-nowrap [&>*]:!rounded-full [&>*]:!border-[#D7E2EA]/28 [&>*]:!bg-transparent [&>*]:!px-3 md:[&>*]:!px-3.5 [&>*]:!py-0 [&>*]:!text-[9px] [&>*]:!tracking-[0.12em] md:[&>*]:!text-[10px] xl:[&>*]:!text-[11px]">
@@ -312,11 +317,9 @@ function ProjectSummary({
 
             <AutoFitDescription text={project.description[lang]} mobile={mobile} />
 
-            {!project.comingSoon && (
-                <div className={mobile ? "flex" : "flex min-h-7 items-center"}>
-                    <StoreTestingIndicator compact={!mobile} />
-                </div>
-            )}
+            <div className={mobile ? "flex" : "flex min-h-7 items-center"}>
+                <StoreTestingIndicator app={project.storeApp} compact={!mobile} />
+            </div>
 
             <div
                 className={`w-full gap-1.5 md:gap-2.5 ${
