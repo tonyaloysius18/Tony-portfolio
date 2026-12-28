@@ -25,6 +25,7 @@ interface Project {
     number: string;
     category: Localized;
     name: string;
+    subtitle?: Localized;
     platform: string;
     description: Localized;
     technologies: string[];
@@ -75,35 +76,36 @@ const PROJECTS: Project[] = [
         number: "02",
         category: { en: "Personal product", fr: "Produit personnel" },
         name: "Cathopedia",
+        subtitle: { en: "The Catholic Encyclopedia", fr: "L’encyclopédie catholique" },
         platform: "Android & iOS",
         description: {
             en: "Catholic reference content is spread across disconnected books, websites, and single-purpose applications.",
             fr: "Les contenus de référence catholiques sont dispersés entre livres, sites web et applications isolées.",
         },
         technologies: ["Kotlin Multiplatform", "Compose", "Ktor", "Firebase"],
-        featureGraphic: "/projects/cathopedia/feature_graphic.webp",
+        featureGraphic: "/projects/cathopedia/banner.webp",
         storeApp: "cathopedia",
         note: { en: "Android version coming soon", fr: "Version Android bientôt" },
         screenshots: [
             {
-                src: "/projects/cathopedia/dashboard.webp",
+                src: "/projects/cathopedia/home.webp",
                 label: { en: "The Church, in your pocket", fr: "L’Église dans votre poche" },
-                caption: { en: "A focused starting point for the complete content library.", fr: "Un point d’entrée clair vers toute la bibliothèque de contenus." },
+                caption: { en: "Daily readings, news and the saint of the day.", fr: "Lectures, actualités et saint du jour." },
             },
             {
-                src: "/projects/cathopedia/saints_popes.webp",
-                label: { en: "Saints & popes", fr: "Saints et papes" },
-                caption: { en: "Connected biographies, feast days, and historical context.", fr: "Biographies reliées, fêtes et contexte historique." },
+                src: "/projects/cathopedia/explore.webp",
+                label: { en: "Explore the faith", fr: "Explorer la foi" },
+                caption: { en: "The Holy See, symbols, the Catechism and more.", fr: "Saint-Siège, symboles, Catéchisme et plus." },
             },
             {
-                src: "/projects/cathopedia/eucharistic_miracles.webp",
-                label: { en: "Eucharistic miracles", fr: "Miracles eucharistiques" },
-                caption: { en: "Searchable records organised by place and period.", fr: "Des fiches consultables, classées par lieu et par époque." },
+                src: "/projects/cathopedia/bible.webp",
+                label: { en: "The Holy Bible", fr: "La Sainte Bible" },
+                caption: { en: "All 73 books, with search and reading plans.", fr: "73 livres et des plans de lecture." },
             },
             {
-                src: "/projects/cathopedia/sacred_places.webp",
-                label: { en: "Sacred places", fr: "Lieux sacrés" },
-                caption: { en: "Churches and pilgrimage destinations gathered by location.", fr: "Églises et lieux de pèlerinage regroupés par localisation." },
+                src: "/projects/cathopedia/saints.webp",
+                label: { en: "Meet the saints", fr: "Découvrir les saints" },
+                caption: { en: "Biographies, feast days and patronage.", fr: "Biographies, fêtes et patronages." },
             },
         ],
     },
@@ -293,13 +295,19 @@ function ProjectSummary({
           {project.number}
         </span>
 
-                <div className="flex h-full w-fit max-w-full min-w-0 flex-col justify-between">
+                <div className="flex h-full w-fit max-w-full min-w-0 flex-col justify-between gap-1.5">
                     <h3
                         id={`project-${project.number}-title`}
                         className="whitespace-nowrap text-3xl font-semibold uppercase leading-none tracking-[0.035em] text-[#D7E2EA] md:text-4xl xl:text-5xl"
                     >
                         {project.name}
                     </h3>
+
+                    {project.subtitle && (
+                        <p className="whitespace-nowrap text-sm font-medium leading-tight tracking-[0.02em] text-[#D7E2EA]/72 md:text-[15px] xl:text-lg">
+                            {project.subtitle[lang]}
+                        </p>
+                    )}
 
                     <div className="flex w-full items-end">
                         {project.note ? (
