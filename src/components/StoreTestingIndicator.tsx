@@ -45,7 +45,7 @@ export default function StoreTestingIndicator({ app, compact = false }: { app: S
         <span>App Store</span>
         <span aria-hidden="true" className="text-[0.85em] leading-none">&#8599;</span>
       </a>
-      {playStore && (
+      {playStore ? (
         <>
           <span aria-hidden="true" className="text-[#D7E2EA]/28">+</span>
           <a
@@ -68,6 +68,11 @@ export default function StoreTestingIndicator({ app, compact = false }: { app: S
             <span>Play Store</span>
             <span aria-hidden="true" className="text-[0.85em] leading-none">&#8599;</span>
           </a>
+        </>
+      ) : (
+        <>
+          <span aria-hidden="true" className="text-[#D7E2EA]/28">•</span>
+          <span className="text-[#D7E2EA]/55">{t("Android soon", "Android bientôt")}</span>
         </>
       )}
     </div>

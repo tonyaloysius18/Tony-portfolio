@@ -32,8 +32,6 @@ interface Project {
     featureGraphic: string;
     screenshots: Screenshot[];
     storeApp: StoreApp;
-    /** Shown under the name in place of the case study button. */
-    note?: Localized;
 }
 
 const PROJECTS: Project[] = [
@@ -85,7 +83,6 @@ const PROJECTS: Project[] = [
         technologies: ["Kotlin Multiplatform", "Compose", "Ktor", "Firebase"],
         featureGraphic: "/projects/cathopedia/banner.webp",
         storeApp: "cathopedia",
-        note: { en: "Android version coming soon", fr: "Version Android bientôt" },
         screenshots: [
             {
                 src: "/projects/cathopedia/home.webp",
@@ -310,15 +307,9 @@ function ProjectSummary({
                     )}
 
                     <div className="flex w-full items-end">
-                        {project.note ? (
-                            <span className="inline-flex h-[34px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#D7E2EA]/28 px-3 text-[8px] font-semibold uppercase tracking-[0.11em] text-[#D7E2EA]/65 md:h-10 md:px-3.5 md:text-[9px] xl:text-[10px]">
-                {project.note[lang]}
-              </span>
-                        ) : (
-                            <div className="inline-flex h-[34px] w-full shrink-0 items-center md:h-10 [&>*]:!inline-flex [&>*]:!h-[34px] md:[&>*]:!h-10 [&>*]:!w-full [&>*]:!items-center [&>*]:!justify-center [&>*]:!whitespace-nowrap [&>*]:!rounded-full [&>*]:!border-[#D7E2EA]/28 [&>*]:!bg-transparent [&>*]:!px-3 md:[&>*]:!px-3.5 [&>*]:!py-0 [&>*]:!text-[9px] [&>*]:!tracking-[0.12em] md:[&>*]:!text-[10px] xl:[&>*]:!text-[11px]">
-                                <LiveProjectButton />
-                            </div>
-                        )}
+                        <div className="inline-flex h-[34px] w-full shrink-0 items-center md:h-10 [&>*]:!inline-flex [&>*]:!h-[34px] md:[&>*]:!h-10 [&>*]:!w-full [&>*]:!items-center [&>*]:!justify-center [&>*]:!whitespace-nowrap [&>*]:!rounded-full [&>*]:!border-[#D7E2EA]/28 [&>*]:!bg-transparent [&>*]:!px-3 md:[&>*]:!px-3.5 [&>*]:!py-0 [&>*]:!text-[9px] [&>*]:!tracking-[0.12em] md:[&>*]:!text-[10px] xl:[&>*]:!text-[11px]">
+                            <LiveProjectButton app={project.storeApp} />
+                        </div>
                     </div>
                 </div>
             </div>

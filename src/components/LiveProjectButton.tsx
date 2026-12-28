@@ -1,12 +1,21 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { STORE_LINKS, type StoreApp } from "../data/storeLinks";
 import { useLanguage } from "../i18n/language";
 
+const CASE_STUDIES = {
+  itinera: { path: "/itinera-case-study", load: () => import("../sections/ItineraCaseStudy") },
+  cathopedia: { path: "/cathopedia-case-study", load: () => import("../sections/CathopediaCaseStudy") },
+};
+
 interface LiveProjectButtonProps {
+  app: StoreApp;
   variant?: "light" | "dark";
 }
 
-export default function LiveProjectButton({ variant = "light" }: LiveProjectButtonProps) {
+export default function LiveProjectButton({ app, variant = "light" }: LiveProjectButtonProps) {
+  const { path, load } = CASE_STUDIES[app];
+  const { name } = STORE_LINKS[app];
   const { t } = useLanguage();
   const reduceMotion = Boolean(useReducedMotion());
   const colors =
@@ -16,11 +25,11 @@ export default function LiveProjectButton({ variant = "light" }: LiveProjectButt
 
   return (
     <motion.a
-      href="/itinera-case-study"
-      aria-label={t("View the Itinera project case study", "Voir l’étude de cas du projet Itinera")}
-      onPointerEnter={() => void import("../sections/ItineraCaseStudy")}
-      onFocus={() => void import("../sections/ItineraCaseStudy")}
-      onTouchStart={() => void import("../sections/ItineraCaseStudy")}
+      href={path}
+      aria-label={t(`View the ${name} project case study`, `Voir l’étude de cas du projet ${name}`)}
+      onPointerEnter={() => void load()}
+      onFocus={() => void load()}
+      onTouchStart={() => void load()}
       onClick={(event) => {
         sessionStorage.setItem("portfolio:projects-scroll-position", String(window.scrollY));
         if (
@@ -31,7 +40,7 @@ export default function LiveProjectButton({ variant = "light" }: LiveProjectButt
           event.altKey
         ) return;
         event.preventDefault();
-        window.history.pushState({}, "", "/itinera-case-study");
+        window.history.pushState({}, "", path);
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
         window.dispatchEvent(new Event("popstate"));
       }}

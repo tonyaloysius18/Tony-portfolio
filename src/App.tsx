@@ -3,6 +3,7 @@ import { useLanguage } from "./i18n/language";
 
 const PortfolioHome = lazy(() => import("./PortfolioHome"));
 const ItineraCaseStudy = lazy(() => import("./sections/ItineraCaseStudy"));
+const CathopediaCaseStudy = lazy(() => import("./sections/CathopediaCaseStudy"));
 const LegalNotice = lazy(() => import("./sections/LegalNotice"));
 
 function RouteLoading() {
@@ -28,6 +29,7 @@ function App() {
   const { pathname, hash } = location;
   const isItineraCaseStudy =
     pathname === "/itinera-case-study" || hash === "#itinera-case-study";
+  const isCathopediaCaseStudy = pathname === "/cathopedia-case-study";
   const isLegalNotice = pathname === "/mentions-legales";
 
   useEffect(() => {
@@ -46,7 +48,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (isItineraCaseStudy || isLegalNotice) return;
+    if (isItineraCaseStudy || isCathopediaCaseStudy || isLegalNotice) return;
     const targetId = hash.replace("#", "");
     if (!targetId) return;
 
@@ -74,7 +76,7 @@ function App() {
     frame = requestAnimationFrame(scrollToTarget);
 
     return () => cancelAnimationFrame(frame);
-  }, [hash, isItineraCaseStudy, isLegalNotice]);
+  }, [hash, isItineraCaseStudy, isCathopediaCaseStudy, isLegalNotice]);
 
   if (isLegalNotice) {
     return (
@@ -88,6 +90,14 @@ function App() {
     return (
       <Suspense fallback={<RouteLoading />}>
         <ItineraCaseStudy />
+      </Suspense>
+    );
+  }
+
+  if (isCathopediaCaseStudy) {
+    return (
+      <Suspense fallback={<RouteLoading />}>
+        <CathopediaCaseStudy />
       </Suspense>
     );
   }
